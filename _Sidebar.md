@@ -1,5 +1,6 @@
 ## Main Sections
 - [Home](Home)
-- [Getting Started](getting_started)
+- [Installation](Installation)
+- [Getting Started](FettingStarted)
 - [Configurations](Configuration)
-- [Contributing](contribute)
+- [Contributing](Contribute)
