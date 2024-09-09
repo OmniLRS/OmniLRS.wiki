@@ -41,5 +41,5 @@ This will change the year of the starting date of the stellar engine.
 
 Now that you know hydra's basics, let's jump into how to configure the different environments.
 
-[Configuring the Environments](./environments_configs.md)
+!INCLUDE "environments_configs.md"
 
