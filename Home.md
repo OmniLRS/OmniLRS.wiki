@@ -1,7 +1,7 @@
  Welcome to OmniLRS's Wiki
 
 <center>
-<img src="media/Logov2.png" width=520/>
+<img src="./media/Logov2.png" width=520/>
 </center>
 
 Omniverse Lunar Robotics Simulator or OmniLRS, is a simulation tools developped jointly by the Space Robotics group from the University of Luxembourg (SpaceR),
