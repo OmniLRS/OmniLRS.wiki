@@ -27,7 +27,7 @@ and the Space Robotics Lab from Tohoku University in Japan (SRL).
 > [!WARNING]
 > This wiki is still under construction, if you are looking for something in particular that's not yet docummented please open an issue.
 
-- [Installation](installation/Installation.md)
+- [Installation](#installation/Installation.md)
 - [Getting Started](getting_started/GettingStarted.md)
 - [Interracting with the Scene](scene_interaction/ros_topics.md)
 - [Configuring simulation modes](modes/Modes.md)
