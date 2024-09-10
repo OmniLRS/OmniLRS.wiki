@@ -1,4 +1,4 @@
-## DeformationEngine
+# DeformationEngine
 
 > [!WARNING]
 > This wiki page is under construction
@@ -30,7 +30,7 @@ deformation_engine:
         angle_of_repose: 1.047
 ```
 
-### Wheel parameters
+## Wheel parameters
 
 You must specify the dimension of your wheels in meter. 
 ```yaml
@@ -50,7 +50,7 @@ deform_constraint:
     deform_decay_ratio: 0.01
 ```
 
-### Force Distribution 
+## Force Distribution 
 Controls distribution of force over wheel footprint.
 You have two options for this. 
 
