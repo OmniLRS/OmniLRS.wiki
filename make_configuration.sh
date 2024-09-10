@@ -1,1 +1,4 @@
-for i in $(ls configuration/configs_*); do echo $i >> configuration/Configurations.md; done
+#!/bin/bash
+
+rm configuration/Configurations.md
+for i in $(ls configuration/configs_*); do cat $i >> configuration/Configurations.md; done
