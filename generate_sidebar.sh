@@ -31,10 +31,10 @@ while IFS= read -r line; do
         title="${BASH_REMATCH[2]}"
         
         # Convert title to lowercase, replace spaces with hyphens for anchor links
-        link=$(echo "$title" | tr '[:upper:]' '[:lower:]' | tr ' ' '-')
+        link=$(echo "$title" | tr '[:upper:]' '[:lower:]' | tr -d '[:punct:]' | tr ' ' '-')
 
         # Create indentation based on heading level
-        indentation=$(printf '%*s' $((level - 1)) '')
+        indentation=$(printf '%*s' $(($((level - 1)) * 2)) '')
 
         # Add the header link to the _Sidebar.md file
         echo "${indentation}- [${title}](#${link})" >> "$output_file"
@@ -43,3 +43,4 @@ while IFS= read -r line; do
 done < "$input_file"
 
 echo "_Sidebar.md has been generated from $input_file."
+

@@ -1,1 +1,1 @@
-2024 -- Antoine Richard -- University of Luxembourg -- SpaceR
+Antoine Richard -- University of Luxembourg -- Space Robotics Group -- 2023-24
