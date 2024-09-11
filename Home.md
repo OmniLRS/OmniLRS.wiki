@@ -47,7 +47,7 @@ and the Space Robotics Lab from Tohoku University in Japan (SRL).
 ## Run with SpaceROS
 
 > [!IMPORTANT]
-> The following assumes you've gone through the [installation process] and the [getting started process]. It also assumes you went with the docker install. However, we provide an alternative option to run the simulation using a native installation.
+> The following assumes you've gone through the [installation process](https://github.com/AntoineRichard/OmniLRS/wiki/Installation) and the [getting started process](https://github.com/AntoineRichard/OmniLRS/wiki/GettingStarted). It also assumes you went with the docker install. However, we provide an alternative option to run the simulation using a native installation.
 
 ### Simple Teleoperation Demo
 In the following we provide a basic example to exaplain the workflow between OmniLRS and SpaceROS. This workflow extends
