@@ -29,3 +29,4 @@ We are continuously looking to expend our feature set. Because this project is n
 Antoine Richard: antoine.richard@uni.lu
 Louis Burtz: ljburtz@jaops.com
 
+For specific questions or to have a chat join [our discord](https://discord.gg/KfZ2uaMHqh)!
