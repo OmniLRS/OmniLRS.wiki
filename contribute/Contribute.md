@@ -27,5 +27,5 @@ We are continuously looking to expend our feature set. Because this project is n
 ## Contacts
 
 Antoine Richard: antoine.richard@uni.lu
-Louis Burtz: 
+Louis Burtz: ljburtz@jaops.com
 
