@@ -1,7 +1,7 @@
 # Deformation Engine
 
 <center>
-<img src="..//media/deformation_engine_img/deformation.png" width=500>
+<img src="../media/deformation_engine_img/deformation.png" width=500>
 </center>
 
 Here, the docs gives a brief explanation of deformation engine plugin. \

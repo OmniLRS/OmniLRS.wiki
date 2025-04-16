@@ -46,7 +46,7 @@ python.sh run.py environment=largescale
 ```
 
 > [!TIP]
-> To learn more about how to run scenes please refere to the Wiki [here](https://github.com/AntoineRichard/OmniLRS/wiki/Configuration)!
+> To learn more about how to run scenes please refere to the Wiki [here](https://github.com/OmniLRS/OmniLRS/wiki/Configuration)!
 
 ## More examples
 

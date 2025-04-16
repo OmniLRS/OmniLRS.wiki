@@ -1,5 +1,5 @@
 ## Table of Contents
-- [Previous (Mode Configurations)](https://github.com/AntoineRichard/OmniLRS/wiki/Modes)
+- [Previous (Mode Configurations)](https://github.com/OmniLRS/OmniLRS/wiki/Modes)
 - [Environment Configurations](#configurations)
   - [How to Hydra](#how-to-hydra)
   - [Environments Configs](#environments-configs)
@@ -15,5 +15,5 @@
     - [Request](#request)
     - [Request Group](#request-group)
     - [Rock Generation](#rock-generation)
-- [Next](https://github.com/AntoineRichard/OmniLRS/wiki/Robots)
-- [Back to Home](https://github.com/AntoineRichard/OmniLRS/wiki/Home)
+- [Next](https://github.com/OmniLRS/OmniLRS/wiki/Robots)
+- [Back to Home](https://github.com/OmniLRS/OmniLRS/wiki/Home)

@@ -32,22 +32,22 @@ and the Space Robotics Lab from Tohoku University in Japan (SRL).
 > [!WARNING]
 > This wiki is still under construction, if you are looking for something in particular that's not yet docummented please open an issue.
 
-- [Installation](https://github.com/AntoineRichard/OmniLRS/wiki/Installation)
-- [Getting Started](https://github.com/AntoineRichard/OmniLRS/wiki/GettingStarted)
-- [Interacting with the Scene](https://github.com/AntoineRichard/OmniLRS/wiki/ros_topics)
-- [Configuring simulation modes](https://github.com/AntoineRichard/OmniLRS/wiki/Modes)
-- [Configuring the environments](https://github.com/AntoineRichard/OmniLRS/wiki/Environments)
-- [Deformation engine](https://github.com/AntoineRichard/OmniLRS/wiki/DeformationEngine)
-- [Configuring robots](https://github.com/AntoineRichard/OmniLRS/wiki/Robots#how-to-set-up-robots)
-- [Configuring the rendering](https://github.com/AntoineRichard/OmniLRS/wiki/Physics)
-- [Configuring the physics](https://github.com/AntoineRichard/OmniLRS/wiki/Rendering)
-- [Contribute](https://github.com/AntoineRichard/OmniLRS/wiki/Contribute)
-- [FAQ (WIP)](https://github.com/AntoineRichard/OmniLRS/wiki/FAQ)
+- [Installation](https://github.com/OmniLRS/OmniLRS/wiki/Installation)
+- [Getting Started](https://github.com/OmniLRS/OmniLRS/wiki/GettingStarted)
+- [Interacting with the Scene](https://github.com/OmniLRS/OmniLRS/wiki/ros_topics)
+- [Configuring simulation modes](https://github.com/OmniLRS/OmniLRS/wiki/Modes)
+- [Configuring the environments](https://github.com/OmniLRS/OmniLRS/wiki/Environments)
+- [Deformation engine](https://github.com/OmniLRS/OmniLRS/wiki/DeformationEngine)
+- [Configuring robots](https://github.com/OmniLRS/OmniLRS/wiki/Robots#how-to-set-up-robots)
+- [Configuring the rendering](https://github.com/OmniLRS/OmniLRS/wiki/Physics)
+- [Configuring the physics](https://github.com/OmniLRS/OmniLRS/wiki/Rendering)
+- [Contribute](https://github.com/OmniLRS/OmniLRS/wiki/Contribute)
+- [FAQ (WIP)](https://github.com/OmniLRS/OmniLRS/wiki/FAQ)
 
 ## Run with SpaceROS
 
 > [!IMPORTANT]
-> The following assumes you've gone through the [installation process](https://github.com/AntoineRichard/OmniLRS/wiki/Installation) and the [getting started process](https://github.com/AntoineRichard/OmniLRS/wiki/GettingStarted). It also assumes you went with the docker install. However, we provide an alternative option to run the simulation using a native installation.
+> The following assumes you've gone through the [installation process](https://github.com/OmniLRS/OmniLRS/wiki/Installation) and the [getting started process](https://github.com/OmniLRS/OmniLRS/wiki/GettingStarted). It also assumes you went with the docker install. However, we provide an alternative option to run the simulation using a native installation.
 
 ### Simple Teleoperation Demo
 In the following we provide a basic example to exaplain the workflow between OmniLRS and SpaceROS. This workflow extends
