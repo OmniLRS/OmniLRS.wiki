@@ -15,5 +15,5 @@
     - [Request](#request)
     - [Request Group](#request-group)
     - [Rock Generation](#rock-generation)
-- [Next](https://github.com/OmniLRS/OmniLRS/wiki/Robots)
+- [Next Deformation Engine](https://github.com/OmniLRS/OmniLRS/wiki/DeformationEngine)
 - [Back to Home](https://github.com/OmniLRS/OmniLRS/wiki/Home)
