@@ -16,7 +16,7 @@ Our base config is organized around 4 main files:
 ## Example commands
 
 > [!CAUTION]
-> The following assumes you are running ROS2/SpaceROS. While the code has ROS1 compatibility, we do not provide base configs or robots for ROS1.
+> The following assumes you are running ROS2 (or SpaceROS). While the code has ROS1 compatibility, we do not provide base configs or robots for ROS1.
 
 > [!IMPORTANT]
 >If you are using docker, first run the container by using:
@@ -25,7 +25,10 @@ Our base config is organized around 4 main files:
 ```
 
 > [!IMPORTANT]
-> If you are using the native installation, make sure ROS2 is sourced **before running the simulation**.
+> If you are using the native installation, 
+please follow the ROS2 installation process in particular [this part](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_ros.html#enabling-the-ros-bridge-extension)
+> Make sure Nucleus is running.
+> Make sure ROS2 is sourced **before running the simulation**.
 
 You can then run the commands inside the docker, as if you were using the native installation. To run isaac prefix `python.sh` by `/isaac-sim/` in docker, and `~/.local/share/ov/pkg/isaac_sim-2023.1.1/` in the native installation. Before 
 

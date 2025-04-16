@@ -3,64 +3,87 @@ In this page we'll walk you through the installation process of our simulation. 
 
 Hardware requirement:
 - An Nvidia GPU:
-  - with 8+ Gb of VRAM (some scene will work on 4Gb)
-  - RTX Series 2000 or above.
-- A recent 12+ threads CPU.
-- 32Gb of RAM. (for some scene 16Gb is enough)
-- 10+ Gb of free space.
+  - with 8+ GB of VRAM (some scenes will work on 4GB)
+  - RTX Series 2000 or above
+- A recent 12+ threads CPU
+- 32GB of RAM. (for some scenes 16GB is enough)
+- 10+ GB of free space
 
 Operating System:
-- Linux distros similar to Ubuntu 20.04 or 22.04.
+- Linux distros similar to Ubuntu 22.04 or 24.04.
+- Windows is not supported.
 
-> [!WARNING]
-> Windows is not supported.
 
-To install the simulation we strongly suggest using [docker](#docker-install). Though the install could also be done using a [native installation](#native-installation).
+We strongly recommend following the [docker installation](#docker-install) steps. 
 
-## Native installation
+Although not supported officially and not tested often, the install could also be done using a [native installation](#native-installation).
 
-The first thing that needs to be done before we proceed with the native installation is to install Isaac. We support two version 2023.1.1 and 4.1.0. Though we'd recommend sticking to **2023.1.1** as there are some issues with renderings in 4.1.0. Our dockers currently come in the 2023.1.1 version of Isaac.
+
+## Docker Installation
+
+Before we install the simulation, please follow the procedure [here](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_container.html) to install all the components required to install IsaacSim in a docker container.
 
 > [!TIP]
-> If you're unsure on how to install Isaac sim, look-up the following: [How to install Isaac Sim.](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_workstation.html)
+> If prompted during the `docker pull nvcr.io/nvidia/isaac-sim:4.5.0`, you may need to create an [nvcr.io](https://catalog.ngc.nvidia.com/) account and then to run `docker login nvcr.io`
 
-To simplify the remainder of the installation process of the framework we provide a script that will automatically download all the assets, as well as install the required dependencies. It will not install Isaac Sim.
-> [!IMPORTANT]
-> Run this command at the root of the repository. 
-
+Once you're all set, the use following to build the image:
 ```bash
-scripts/install_native.sh
+./omnilrs.docker/build_docker.sh
 ```
 
-If you'd rather do it yourself, here are the commands:
+Once the image is built, the OmniLRS simulation framework itself is ready to go.
+However, to run the example environments, you still need to download the assets. 
+
+TODO instead: 
+1. Install Git LFS (only needed once per user per machine)
+```bash
+curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh | sudo bash
+sudo apt install git-lfs
+git lfs install
+```
+2. Pull the assets hosted via Git LFS
+```bash
+git lfs pull
+```
+3. Download the DEMs of the lunar southpole (this can take a long time) and ephemeris data
+```bash
+aws s3 sync s3://your-bucket-name /local/destination/path --no-sign-request
+```
+
+See [getting started](#getting-started) to learn more about starting the simulation.
+
+## Native installation
+[TODO: update this section with Isaacsim 4.5]
+
+The first thing that needs to be done before we proceed with the native installation is to install IsaacSim. We support two version 2023.1.1 and 4.1.0. Though we'd recommend sticking to **2023.1.1** as there are some issues with renderings in 4.1.0.
+
+> [!TIP]
+> If you're unsure on how to install IsaacSim, look-up the following: [How to install Isaac Sim.](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_workstation.html)
+
+Next here are the commands to install the dependencies and download the assets (we recommend that you run them one by one to adapt to any unforeseen issue in your system):
+
 ```bash
 # Pulls WorldBuilder
 git submodule init
 git submodule update
 
+## Download the DEMs of the lunar southpole (this can take a long time) and ephemeris data
+
+
 # Install GDAL
+sudo apt install python3 python3-dev python3-pip 
 sudo apt-get install gdal-bin
 sudo apt-get install libgdal-dev
 version=$(gdal-config --version)
 
-# Install Python packages for Isaac Sim
+# Install Python packages for Isaac Sim  # note replace with your isaacsim version!
 ~/.local/share/ov/pkg/isaac_sim-2023.1.1/python.sh -m pip install opencv-python omegaconf hydra-core skyfield gdal==$version zfpy numba
 python3 -m pip install --upgrade pip
-python3 -m pip instal gdal==$version gdown black
+python3 -m pip instal gdal==$version black
 
-# Download the assets from Google Drive
-gdown 1XuFlDRELPQmjJFLP1E54IOhRiFn5iM_7
-unzip assets_v6.zip
-rm assets_v6.zip
-gdown 1sXrsT7ZdA3VslMREBtjo6-Ou1-v8-8dI
-unzip lunar_rocks.zip -d assets/USD_Assets/rocks
-rm lunar_rocks.zip
-
-# Download the DEMs of the lunar southpole and format them. This can take a long time.
-./scripts/get_dems.sh
-./scripts/extract_dems_override.sh
-# Get Ephemeris data
-./scripts/get_ephemeris_data.sh
+# @TODO 
+# Download the DEMs of the lunar southpole (this can take a long time) and ephemeris data
+aws s3 sync s3://your-bucket-name /local/destination/path --no-sign-request
 ```
 
 Once this is done you should be off to the races!
@@ -82,49 +105,3 @@ It should contain the following:
 │       └── rocks
 ```
 See [getting started](#getting-started) to learn more about starting your first scene.
-
-## Docker Installation
-
-Before we install the simulation, please follow the procedure [here](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_container.html) to install all the required components to install IsaacSim in a docker container.
-
-> [!TIP]
-> You will need an [nvcr.io](https://catalog.ngc.nvidia.com/) account.
-
-Once you're all set, the use following to build the image:
-```bash
-./omnilrs.docker/build_docker.sh
-```
-
-Once the image is built the simulation should be ready to go.
-However, to run the example environments, you still need to download the assets. If you want to, you can download them from docker directly.
-
-First pull the submodule:
-```bash
-# Pulls WorldBuilder
-git submodule init
-git submodule update
-```
-
-Then start the docker:
-```bash
-./omnilrs.docker/run_docker.sh
-```
-
-And run the script in the docker:
-```bash
-scritps/install_docker.sh
-```
-
-This will download the assets from docker and it should work fine. The issue is that all the generated folder will be
-owned by root. So you may want to change that afterwards by running:
-```bash
-chown -r $USER assets
-chgrp -r $USER assets
-```
-
-Provided you have Gdal and gdown installed on your system, you can also run:
-```bash
-scripts/download_only_native.sh
-```
-
-See [getting started](#getting-started) to learn more about starting the simulation.
