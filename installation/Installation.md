@@ -96,12 +96,25 @@ Once you're all set, the use following to build the image:
 ```
 
 Once the image is built the simulation should be ready to go.
-Though you will still need to download the assets. If you want to, you can download them from docker directly.
+However, to run the example environments, you still need to download the assets. If you want to, you can download them from docker directly.
 
-In docker exectute:
+First pull the submodule:
+```bash
+# Pulls WorldBuilder
+git submodule init
+git submodule update
+```
+
+Then start the docker:
+```bash
+./omnilrs.docker/run_docker.sh
+```
+
+And run the script in the docker:
 ```bash
 scritps/install_docker.sh
 ```
+
 This will download the assets from docker and it should work fine. The issue is that all the generated folder will be
 owned by root. So you may want to change that afterwards by running:
 ```bash
