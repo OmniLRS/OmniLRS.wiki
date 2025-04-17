@@ -39,6 +39,7 @@ git lfs pull
 ```
 5. Download the DEMs of the lunar southpole (this can take a long time). This is optional, only needed for the large-scale environment. Note: this uses the 'sync' method so only files that differ from the cloud will be downloaded.
 ```bash
+sudo apt-get install awscli  # only needed once
 aws s3 sync s3://jaops-omnilrs-dataset/SouthPole ./assets/Terrains/SouthPole --no-sign-request
 # the above bucket is in Europe (Frankfurt). For those closer to Japan, this command will be faster:
 # aws s3 sync s3://jaops-omnilrs-dataset-jp/SouthPole ./assets/Terrains/SouthPole --no-sign-request
@@ -89,7 +90,8 @@ See the [getting started](#getting-started) instructions to learn more about sta
 
 ## Native installation
 [TODO: update this section with Isaacsim 4.5]
-[TODO: is GDAL still needed now that DEM data is downloaded already processed?]
+
+[TODO: is GDAL still needed now that DEM data is downloaded in already processed format?]
 
 The first thing that needs to be done before we proceed with the native installation is to install IsaacSim via the "workstation install". We support two version 2023.1.1 and 4.1.0. Though we'd recommend sticking to **2023.1.1** as there are some issues with renderings in 4.1.0.
 
@@ -109,7 +111,7 @@ version=$(gdal-config --version)
 ~/.local/share/ov/pkg/isaac_sim-2023.1.1/python.sh -m pip install opencv-python omegaconf hydra-core skyfield gdal==$version zfpy numba
 python3 -m pip install --upgrade pip
 python3 -m pip instal gdal==$version black
-
+```
 
 Once this is done you should be off to the races!
 See [getting started](#getting-started) to learn more about starting your first scene.
