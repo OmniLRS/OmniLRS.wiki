@@ -1,7 +1,8 @@
 # Getting started:
 
 In this page we'll explore how you can start a simulation!
-Before we get into how we launch a simulation, let's briefly see how configurations are managed.
+
+First, let's briefly see how configurations are managed.
 Our simulation uses hydra to manage the configuration of the differement simulation element.
 
 > [!TIP]
@@ -13,58 +14,70 @@ Our base config is organized around 4 main files:
 - [rendering](../rendering/Rendering.md): Defines everything that relates to the rendering.
 - [physics](../physics/Physics.md): Defines everything that relates to the physics engine.
 
-## Example commands
-
 > [!CAUTION]
 > The following assumes you are running ROS2 (or SpaceROS). While the code has ROS1 compatibility, we do not provide base configs or robots for ROS1.
 
+## Example commands
+
 > [!IMPORTANT]
->If you are using docker, first run the container by using:
+> We strongly recommend using docker. If you are using the native installation instead, see helpful hints at the end of this page.
+
+
+1. Run the OmniLRS docker container:
 ```bash
 ./omnilrs.docker/run_docker.sh
 ```
+You can then run every command inside the docker.
 
-> [!IMPORTANT]
-> If you are using the native installation, 
-please follow the ROS2 installation process in particular [this part](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_ros.html#enabling-the-ros-bridge-extension)
-> Make sure Nucleus is running.
-> Make sure ROS2 is sourced **before running the simulation**.
-
-You can then run the commands inside the docker, as if you were using the native installation. To run isaac prefix `python.sh` by `/isaac-sim/` in docker, and `~/.local/share/ov/pkg/isaac_sim-2023.1.1/` in the native installation. Before 
-
-Run your first scene using:
+2. Run your first scene using:
 ```bash
-python.sh run.py
+/isaac-sim/python.sh run.py
 ```
 This will launch a lunalab environment with ROS2 and ray_traced rendering.
 
-You can run the lunaryard by using:
+3. You can run the lunaryard by using:
 ```bash
-python.sh run.py environment=lunaryard_20m
+/isaac-sim/python.sh run.py environment=lunaryard_20m
 ```
 
-You can run the largescale environment by using:
+4. You can run the largescale environment by using:
 ```bash
-python.sh run.py environment=largescale
+/isaac-sim/python.sh run.py environment=largescale
 ```
 
 > [!TIP]
-> To learn more about how to run scenes please refere to the Wiki [here](https://github.com/OmniLRS/OmniLRS/wiki/Configuration)!
+> To learn more about how to run scenes please refere to the [Wiki Configuration Page](https://github.com/OmniLRS/OmniLRS/wiki/Configuration)!
+
+> [!TIP]
+> You can run the default IsaacSim app from the OmniLRS docker container as well. This gives you the GUI with access to the OmniLRS assets folder and the same environment as the full OmniLRS simulation stack. Useful for editing USD assets, testing and working on small parts that don't require the full OmniLRS stack!
+```bash
+/isaac-sim/runapp.sh
+```
 
 ## More examples
 
 Deformable lunalab:
 ```bash
-python.sh run.py environment=lunalab_deformable
+/isaac-sim/python.sh run.py environment=lunalab_deformable
 ```
 
 Deformable lunaryard:
 ```bash
-python.sh run.py environment=lunaryard_20m_deformable
+/isaac-sim/python.sh run.py environment=lunaryard_20m_deformable
 ```
 
 Larger lunaryard:
 ```bash
-python.sh run.py environment=lunaryard_40m
+/isaac-sim/python.sh run.py environment=lunaryard_40m
 ```
 
+## Helpful Hints for Running with the Native Installation
+
+> [!IMPORTANT]
+> If you are using the native installation,
+please follow the ROS2 installation process in particular [this part](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_ros.html#enabling-the-ros-bridge-extension)
+> Make sure Nucleus is running.
+> Make sure ROS2 is sourced **before running the simulation**.
+
+
+To run isaac use the same commands as above but replace the `/isaac-sim/python.sh` used in docker with `~/.local/share/ov/pkg/isaac_sim-2023.1.1/python.sh`
