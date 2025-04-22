@@ -85,7 +85,7 @@ Once you're all set, build the OmniLRS docker image:
 
 That's it! (make sure you downloaded the assets in the [Common Installation Steps](#common-installation-steps) above)
 
-See the [getting started](#getting-started) instructions to learn more about starting the simulation.
+See the [getting started](https://github.com/OmniLRS/OmniLRS/wiki/GettingStarted) instructions to learn more about starting the simulation.
 
 
 ## Native installation
@@ -114,4 +114,4 @@ python3 -m pip instal gdal==$version black
 ```
 
 Once this is done you should be off to the races!
-See [getting started](#getting-started) to learn more about starting your first scene.
+See [getting started](https://github.com/OmniLRS/OmniLRS/wiki/GettingStarted) to learn more about starting your first scene.
