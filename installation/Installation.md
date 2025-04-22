@@ -46,7 +46,7 @@ aws s3 sync s3://jaops-omnilrs-dataset/SouthPole ./assets/Terrains/SouthPole --n
 ```
 6. Create the Lunaryard directory
 ```bash
-mkdir assets/Lunaryard
+mkdir assets/Terrain/Lunaryard
 ```
 
 Before you venture forward, check that the assets folder has been created with success.
