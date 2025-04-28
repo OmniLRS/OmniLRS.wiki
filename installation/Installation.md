@@ -44,10 +44,6 @@ aws s3 sync s3://jaops-omnilrs-dataset/SouthPole ./assets/Terrains/SouthPole --n
 # the above bucket is in Europe (Frankfurt). For those closer to Japan, this command will be faster:
 # aws s3 sync s3://jaops-omnilrs-dataset-jp/SouthPole ./assets/Terrains/SouthPole --no-sign-request
 ```
-6. Create the Lunaryard directory
-```bash
-mkdir assets/Terrains/Lunaryard
-```
 
 Before you venture forward, check that the assets folder has been created with success.
 It should contain the following:
