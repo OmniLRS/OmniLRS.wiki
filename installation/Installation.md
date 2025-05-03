@@ -39,7 +39,7 @@ git lfs pull
 ```
 5. Download the DEMs of the lunar southpole (this can take a long time). This is optional, only needed for the large-scale environment. Note: this uses the 'sync' method so only files that differ from the cloud will be downloaded.
 ```bash
-sudo apt-get install awscli  # only needed once
+sudo snap install aws-cli --classic  # to install the official aws command line interface 
 aws s3 sync s3://jaops-omnilrs-dataset/SouthPole ./assets/Terrains/SouthPole --no-sign-request
 # the above bucket is in Europe (Frankfurt). For those closer to Japan, this command will be faster:
 # aws s3 sync s3://jaops-omnilrs-dataset-jp/SouthPole ./assets/Terrains/SouthPole --no-sign-request
