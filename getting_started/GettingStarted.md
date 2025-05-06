@@ -29,30 +29,31 @@ Our base config is organized around 4 main files:
 ```
 You can then run every command inside the docker.
 
-2. Run your first scene using:
+2. Run the default lunalab scene using:
 ```bash
 /isaac-sim/python.sh run.py
 ```
-This will launch a lunalab environment with ROS2 and ray_traced rendering.
+This is equivalent to `/isaac-sim/python.sh run.py environment=lunalab` and will launch a lunalab environment with ROS2 and ray_traced rendering.
 
-3. You can run the lunaryard by using:
+3. Similarly, you can run the lunaryard or largescale environments by using:
 ```bash
 /isaac-sim/python.sh run.py environment=lunaryard_20m
-```
-
-4. You can run the largescale environment by using:
-```bash
+# and
 /isaac-sim/python.sh run.py environment=largescale
 ```
 
 > [!TIP]
-> To learn more about how to run scenes please refere to the [Wiki Configuration Page](https://github.com/OmniLRS/OmniLRS/wiki/Configuration)!
+> To learn more about how to run different scenes and different rovers please refer to the [Wiki Configuration Page](https://github.com/OmniLRS/OmniLRS/wiki/Configuration)!
+
+3. You can send commands via ROS to have the rover move in the environment. For example, it's convenient to use the ROS2 keyboard teleop package. One way to do that is to open a new terminal, and exec into the already running docker container:
+```bash
+# <in a new terminal>
+docker exec -it isaac-sim-omnilrs-container /bin/bash
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+```
 
 > [!TIP]
-> You can run the default IsaacSim app from the OmniLRS docker container as well. This gives you the GUI with access to the OmniLRS assets folder and the same environment as the full OmniLRS simulation stack. Useful for editing USD assets, testing and working on small parts that don't require the full OmniLRS stack!
-```bash
-/isaac-sim/runapp.sh
-```
+> You can run the default IsaacSim app from the OmniLRS docker container as well. This gives you the GUI with access to the OmniLRS assets folder and the same environment as the full OmniLRS simulation stack. Useful for editing USD assets, testing and working on small parts that don't require the full OmniLRS stack! Just run `/isaac-sim/runapp.sh`
 
 ## More examples
 
