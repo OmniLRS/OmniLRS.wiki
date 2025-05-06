@@ -71,13 +71,12 @@ Although not supported officially and not tested often, the install could also b
 
 Prerequisite: please follow the procedure [here](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_container.html) to install all the components required for the IsaacSim container instalation.
 
-> [!TIP]
-> If prompted during the `docker pull nvcr.io/nvidia/isaac-sim:4.5.0`, you may need to create an [nvcr.io](https://catalog.ngc.nvidia.com/) account and then to run `docker login nvcr.io`
-
 Once you're all set, build the OmniLRS docker image:
 ```bash
 ./omnilrs.docker/build_docker.sh
 ```
+> [!TIP]
+> If you see the warning `DEPRECATED: The legacy builder is deprecated and will be removed in a future release` then you can install buildx with `sudo apt install docker-buildx`
 
 That's it! (make sure you downloaded the assets in the [Common Installation Steps](#common-installation-steps) above)
 
