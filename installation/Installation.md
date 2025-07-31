@@ -33,7 +33,7 @@ curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.deb.s
 sudo apt install git-lfs
 git lfs install
 ```
-4. Pull the assets hosted via Git LFS (this includes large files such as textures, USD, ephemeris, etc)
+4. Pull the assets hosted via Git LFS: this includes large files such as textures, USD, ephemeris, etc. (if you already had Git LFS installed before `git clone`, the large files must have been already downloaded during the git clone process. So it is normal that this step is immediate)
 ```bash
 git lfs pull
 ```
@@ -54,7 +54,7 @@ chmod +x omniverse-launcher-linux.AppImage
 # then go to the Nucleus tab and select 'create local nucleus server' and set the username and password to `admin`
 ```
 
-Before you venture forward, check that the assets folder has been created with success.
+Before you venture forward, check that the assets folder has been created with success. `tree -d -L 2 assets`
 It should contain the following:
 ```bash
 ├── assets
