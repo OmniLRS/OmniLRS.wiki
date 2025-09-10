@@ -45,6 +45,9 @@ This is equivalent to `/isaac-sim/python.sh run.py environment=lunalab` and will
 > Once the simulation is fully loaded and the isaacsim asset tree is populated, select the 'Robots' and press 'F' on your keyboard: this will center the scene on the robot
 
 > [!TIP]
+> The first time loading a scene can take a few minutes (depending on the scene and your hardware) due to isaacsim preparing the cache. Next loads will be much faster. 
+
+> [!TIP]
 > To learn more about how to run different scenes and different rovers please refer to the [Wiki Configuration Page](https://github.com/OmniLRS/OmniLRS/wiki/Configuration)!
 
 3. You can send commands via ROS to have the rover move in the environment. For example, it's convenient to use the ROS2 keyboard teleop package. One way to do that is to open a new terminal, and exec into the already running docker container:
