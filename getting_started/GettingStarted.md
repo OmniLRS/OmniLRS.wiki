@@ -41,6 +41,8 @@ This is equivalent to `/isaac-sim/python.sh run.py environment=lunalab` and will
 # and
 /isaac-sim/python.sh run.py environment=largescale
 ```
+> [!TIP]
+> Once the simulation is fully loaded and the isaacsim asset tree is populated, select the 'Robots' and press 'F' on your keyboard: this will center the scene on the robot
 
 > [!TIP]
 > To learn more about how to run different scenes and different rovers please refer to the [Wiki Configuration Page](https://github.com/OmniLRS/OmniLRS/wiki/Configuration)!
