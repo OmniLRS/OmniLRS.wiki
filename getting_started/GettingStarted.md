@@ -81,7 +81,7 @@ Larger lunaryard:
 
 > [!IMPORTANT]
 > If you are using the native installation,
-please follow the ROS2 installation process in particular [this part](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_ros.html#enabling-the-ros-bridge-extension)
+please follow the ROS2 installation process in particular [this part](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_ros.html)
 > Make sure Nucleus is running.
 > Make sure ROS2 is sourced **before running the simulation**.
 
