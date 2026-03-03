@@ -2,11 +2,10 @@
 
 In this page we'll explore how you can start a simulation!
 
-First, let's briefly see how configurations are managed.
-Our simulation uses hydra to manage the configuration of the differement simulation element.
+> [!IMPORTANT]
+> Before running the simulation, make sure you have completed the Installation steps, including initializing the git submodules and pulling LFS assets.
 
-> [!TIP]
-> Learn more about hydra [here](https://hydra.cc/docs/intro/)!
+Our simulation uses [hydra](https://hydra.cc/docs/intro/) to manage the configuration of the different simulation elements.
 
 Our base config is organized around 4 main files:
 - [environment](../environments/Environments.md): Defines everything that deals with the environment to be simulated.
@@ -19,10 +18,6 @@ Our base config is organized around 4 main files:
 
 ## Example commands
 
-> [!IMPORTANT]
-> We strongly recommend using docker. If you are using the native installation instead, see helpful hints at the end of this page.
-
-
 1. Run the OmniLRS docker container:
 ```bash
 ./omnilrs.docker/run_docker.sh
@@ -33,7 +28,7 @@ You can then run every command inside the docker.
 ```bash
 /isaac-sim/python.sh run.py
 ```
-This is equivalent to `/isaac-sim/python.sh run.py environment=lunalab` and will launch a lunalab environment with ROS2 and ray_traced rendering.
+This default is equivalent to `/isaac-sim/python.sh run.py environment=lunalab` and will launch a lunalab environment with ROS2 and ray_traced rendering.
 
 3. Similarly, you can run the lunaryard or largescale environments by using:
 ```bash
@@ -41,16 +36,17 @@ This is equivalent to `/isaac-sim/python.sh run.py environment=lunalab` and will
 # and
 /isaac-sim/python.sh run.py environment=largescale
 ```
-> [!TIP]
-> Once the simulation is fully loaded and the isaacsim asset tree is populated, select the 'Robots' and press 'F' on your keyboard: this will center the scene on the robot
 
 > [!TIP]
 > The first time loading a scene can take a few minutes (depending on the scene and your hardware) due to isaacsim preparing the cache. Next loads will be much faster. 
 
 > [!TIP]
+> Once the simulation is fully loaded and the isaacsim asset tree is populated, select the 'Robots' and press 'F' on your keyboard: this will center the scene on the robot
+
+> [!TIP]
 > To learn more about how to run different scenes and different rovers please refer to the [Wiki Configuration Page](https://github.com/OmniLRS/OmniLRS/wiki/Configuration)!
 
-3. You can send commands via ROS to have the rover move in the environment. For example, it's convenient to use the ROS2 keyboard teleop package. One way to do that is to open a new terminal, and exec into the already running docker container:
+4. You can send commands via ROS to have the rover move in the environment. For example, it's convenient to use the ROS2 keyboard teleop package. One way to do that is to open a new terminal, and exec into the already running docker container:
 ```bash
 # <in a new terminal>
 docker exec -it isaac-sim-omnilrs-container /bin/bash
@@ -80,6 +76,7 @@ Larger lunaryard:
 ## Helpful Hints for Running with the Native Installation
 
 > [!IMPORTANT]
+> We strongly recommend using docker (see above steps). 
 > If you are using the native installation,
 please follow the ROS2 installation process in particular [this part](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_ros.html)
 > Make sure Nucleus is running.
