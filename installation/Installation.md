@@ -45,15 +45,6 @@ aws s3 sync s3://jaops-omnilrs-dataset/SouthPole ./assets/Terrains/SouthPole --n
 # aws s3 sync s3://jaops-omnilrs-dataset-jp/SouthPole ./assets/Terrains/SouthPole --no-sign-request
 ```
 
-6. Install the Omniverse Nucleus (work in progress for a better solution but this still helps pulling some asset dependencies automatically for both native and docker installs)
-```bash
-cd ~/Documents # (or any other location you want to install the omniverse launcher)
-wget https://install.launcher.omniverse.nvidia.com/installers/omniverse-launcher-linux.AppImage
-chmod +x omniverse-launcher-linux.AppImage
-~/Documents/omniverse-launcher-linux.AppImage
-# then go to the Nucleus tab and select 'create local nucleus server' and set the username and password to `admin`
-```
-
 Before you venture forward, check that the assets folder has been created with success. `tree -d -L 2 assets`
 It should contain the following:
 ```bash
