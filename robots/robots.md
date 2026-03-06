@@ -71,3 +71,6 @@ robots_settings:
       domain_id: 0
       target_links: ["front_left_wheel_link", "front_right_wheel_link", "rear_left_wheel_link", "rear_right_wheel_link"]
 ```
+
+> [!IMPORTANT]
+> the usd containing the robot must be structured with the name of the robot as the top-level prim and set to 'default prim'. It cannot be nested under other prims (such as Root or World). 
