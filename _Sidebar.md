@@ -1,6 +1,7 @@
 ## Table of Contents
 - [Home](Home)
   - [Simulation Environments Overview](Home#simulation-environments-overview)
+  - [Editing This Wiki](Home#editing-this-wiki)
 - [Installation](installation)
   - [Common Installation Steps](installation#common-installation-steps)
   - [Docker Installation](installation#docker-installation)
