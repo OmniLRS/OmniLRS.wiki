@@ -15,3 +15,21 @@ Omniverse Lunar Robotics Simulator or OmniLRS, is a simulation tools developped 
 > [!NOTE]
 > This wiki is still under construction, if you are looking for something in particular that's not yet docummented please open an issue.
 See the Sidebar for convenient navigation
+
+## Editing This Wiki
+
+Clone the wiki repo, make your changes:
+
+```bash
+git clone https://github.com/OmniLRS/OmniLRS.wiki.git
+cd OmniLRS.wiki
+
+# If you add/reorder pages:
+# Make sure that folder name and .md filename match exactly
+# 1. update sidebar_order.conf to specify the navigation order
+# 2. regenerate the navigation automatically
+python3 generate_sidebars.py          # preview changes
+python3 generate_sidebars.py --write  # write sidebar files
+
+# in all cases: git commit and push your changes
+```
