@@ -1,5 +1,5 @@
 ## Table of Contents
-- [Previous (Mode Configurations)](https://github.com/OmniLRS/OmniLRS/wiki/Modes)
+- [Previous (Mode Configurations)](Modes)
 - [Environment Configurations](#configurations)
   - [How to Hydra](#how-to-hydra)
   - [Environments Configs](#environments-configs)
@@ -15,5 +15,5 @@
     - [Request](#request)
     - [Request Group](#request-group)
     - [Rock Generation](#rock-generation)
-- [Next Deformation Engine](https://github.com/OmniLRS/OmniLRS/wiki/DeformationEngine)
-- [Back to Home](https://github.com/OmniLRS/OmniLRS/wiki/Home)
+- [Next (Deformation Engine)](DeformationEngine)
+- [Back to Home](Home)

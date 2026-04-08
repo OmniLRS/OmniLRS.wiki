@@ -1,7 +1,7 @@
 ## Table of Contents
-- [Previous (Home)](https://github.com/OmniLRS/OmniLRS/wiki/Home)
+- [Previous (Home)](Home)
 - [Installation](#installation)
   - [Native installation](#native-installation)
   - [Docker Installation](#docker-installation)
-- [Next (Getting Started)](https://github.com/OmniLRS/OmniLRS/wiki/GettingStarted)
-- [Back to Home](https://github.com/OmniLRS/OmniLRS/wiki/Home)
+- [Next (Getting Started)](GettingStarted)
+- [Back to Home](Home)

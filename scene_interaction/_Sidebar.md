@@ -1,9 +1,9 @@
 ## Table of Contents
-- [Previous (Getting Started)](https://github.com/OmniLRS/OmniLRS/wiki/GettingStarted)
+- [Previous (Getting Started)](GettingStarted)
 - [Environments ROS 1 & 2 topics](#environments-ros-1--2-topics)
   - [Common](#common)
-  - [Lunalab ](#lunalab-)
+  - [Lunalab](#lunalab)
   - [Lunaryard](#lunaryard)
   - [LargeScale](#largescale)
-- [Next (Mode Configuration)](https://github.com/OmniLRS/OmniLRS/wiki/Modes)
-- [Back to Home](https://github.com/OmniLRS/OmniLRS/wiki/Home)
+- [Next (Mode Configuration)](Modes)
+- [Back to Home](Home)

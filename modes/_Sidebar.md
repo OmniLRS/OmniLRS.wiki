@@ -1,10 +1,10 @@
 ## Table of Contents
-- [Previous (Scene Interactions)](https://github.com/OmniLRS/OmniLRS/wiki/ros_topics)
+- [Previous (Scene Interactions)](ros_topics)
 - [Simulation Modes Configurations](#simulation-modes-configurations)
   - [How to Hydra](#how-to-hydra)
   - [Introduction](#introduction)
   - [ROS1](#ros1)
   - [ROS2](#ros2)
   - [Synthetic Data Generation](#synthetic-data-generation)
-- [Next (Environment Configuration)](https://github.com/OmniLRS/OmniLRS/wiki/Environments)
-- [Back to Home](https://github.com/OmniLRS/OmniLRS/wiki/Home)
+- [Next (Environment Configuration)](Environments)
+- [Back to Home](Home)
