@@ -1,5 +1,7 @@
 # Simulation Modes Configurations
 
+## Introduction
+
 What are modes? Modes are wrappers that enable the user to interact with a base simulation environment in a particular way. This allows a single base environment, that exposes a given set of methods to manipulate it, to be used for different purposes.
 Say you want to use the lunalab to run a robotic task, you can use the ROS1 or ROS2 modes. But if you wanted to use this environment to generate a dataset for rock detection, you could use the SDG mode.
 In practice the base environment provides a set of method that allows different Modes to achieve what the user desires.
