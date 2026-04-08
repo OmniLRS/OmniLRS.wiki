@@ -1,10 +1,10 @@
 ## Table of Contents
-- [Previous (Scene Interactions)](ros_topics)
+- [Previous (Scene Interaction)](scene_interaction)
 - [Simulation Modes Configurations](#simulation-modes-configurations)
-  - [How to Hydra](#how-to-hydra)
   - [Introduction](#introduction)
+  - [How to Hydra](#how-to-hydra)
   - [ROS1](#ros1)
   - [ROS2](#ros2)
   - [Synthetic Data Generation](#synthetic-data-generation)
-- [Next (Environment Configuration)](Environments)
+- [Next (Environments)](environments)
 - [Back to Home](Home)

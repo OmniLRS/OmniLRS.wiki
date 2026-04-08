@@ -1,7 +1,8 @@
 ## Table of Contents
 - [Previous (Home)](Home)
 - [Installation](#installation)
-  - [Native installation](#native-installation)
+  - [Common Installation Steps](#common-installation-steps)
   - [Docker Installation](#docker-installation)
-- [Next (Getting Started)](GettingStarted)
+  - [Native installation](#native-installation)
+- [Next (Getting Started)](getting_started)
 - [Back to Home](Home)

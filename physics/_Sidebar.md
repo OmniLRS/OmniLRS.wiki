@@ -1,4 +1,5 @@
 ## Table of Contents
-- [Previous (Robots Configuration)](Robots)
-- [Next (Rendering Configuration)](Rendering)
+- [Previous (Robots)](robots)
+- [Physics Configuration](#physics-configuration)
+- [Next (Rendering)](rendering)
 - [Back to Home](Home)

@@ -1,10 +1,10 @@
 ## Table of Contents
-- [Previous (Environment Configuration)](Environments)
+- [Previous (Environments)](environments)
 - [Deformation Engine](#deformation-engine)
   - [Footprint](#footprint)
-  - [Deform Constraint](#deform-constraint)
+    - [Deform Constraint](#deform-constraint)
   - [Depth Distribution](#depth-distribution)
   - [Boundary Distribution](#boundary-distribution)
   - [Force depth regression](#force-depth-regression)
-- [Next (Robots Configuration)](Robots)
+- [Next (Robots)](robots)
 - [Back to Home](Home)

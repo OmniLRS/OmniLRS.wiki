@@ -1,7 +1,7 @@
 ## Table of Contents
-- [Previous (Rendering Configuration)](Rendering)
+- [Previous (Rendering)](rendering)
 - [Contribute](#contribute)
   - [Targeted Features](#targeted-features)
   - [Contacts](#contacts)
-- [Next (FAQ)](FAQ)
+- [Next (Faq)](FAQ)
 - [Back to Home](Home)

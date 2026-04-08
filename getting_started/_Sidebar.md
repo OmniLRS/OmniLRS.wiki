@@ -1,8 +1,8 @@
 ## Table of Contents
-- [Previous (Installation)](Installation)
-- [Getting started](#getting-started)
+- [Previous (Installation)](installation)
+- [Getting started:](#getting-started)
   - [Example commands](#example-commands)
   - [More examples](#more-examples)
-- [Next (Scene Interactions)](ros_topics)
+  - [Helpful Hints for Running with the Native Installation](#helpful-hints-for-running-with-the-native-installation)
+- [Next (Scene Interaction)](scene_interaction)
 - [Back to Home](Home)
-

@@ -1,6 +1,6 @@
 ## Table of Contents
-- [Previous (Mode Configurations)](Modes)
-- [Environment Configurations](#configurations)
+- [Previous (Modes)](modes)
+- [Configurations](#configurations)
   - [How to Hydra](#how-to-hydra)
   - [Environments Configs](#environments-configs)
     - [Lunalab](#lunalab)
@@ -15,5 +15,5 @@
     - [Request](#request)
     - [Request Group](#request-group)
     - [Rock Generation](#rock-generation)
-- [Next (Deformation Engine)](DeformationEngine)
+- [Next (Deformation Engine)](deformation_engine)
 - [Back to Home](Home)
