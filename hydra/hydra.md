@@ -1,4 +1,4 @@
-## How to Hydra
+# How to Hydra
 
 Hydra allows combining multiple YAML files into a single configuration, changing the value of one of the file's parameters at runtime via the command line and performing simple logic operations inside the YAML file.
 

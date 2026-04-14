@@ -20,10 +20,21 @@ Workflow:
 """
 
 import argparse
+import difflib
 import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+
+# ANSI color codes (disabled when stdout is not a TTY)
+if sys.stdout.isatty():
+    _RED = "\033[31m"
+    _GREEN = "\033[32m"
+    _CYAN = "\033[36m"
+    _DIM = "\033[2m"
+    _RESET = "\033[0m"
+else:
+    _RED = _GREEN = _CYAN = _DIM = _RESET = ""
 
 SPECIAL_FILES = {"_Sidebar.md", "_Footer.md"}
 SKIP_DIRS = {"media", ".git"}
@@ -252,6 +263,42 @@ def generate_nested_sidebar(page: Page, prev_page: Page | None,
     return "\n".join(lines) + "\n"
 
 
+# ── Diff display ───────────────────────────────────────────────────────────
+
+def _print_diff(filepath: Path, new_content: str) -> None:
+    """Print a colored diff between the existing file and the new content."""
+    if not filepath.exists():
+        print(f"  {_GREEN}(new file){_RESET}")
+        for line in new_content.splitlines():
+            print(f"  {_GREEN}+ {line}{_RESET}")
+        return
+
+    old_content = filepath.read_text(encoding="utf-8")
+    if old_content == new_content:
+        print(f"  {_DIM}(no changes){_RESET}")
+        return
+
+    old_lines = old_content.splitlines(keepends=True)
+    new_lines = new_content.splitlines(keepends=True)
+    diff = difflib.unified_diff(
+        old_lines, new_lines,
+        fromfile=f"current {filepath.name}",
+        tofile=f"generated {filepath.name}",
+    )
+    for line in diff:
+        line = line.rstrip("\n")
+        if line.startswith("+++") or line.startswith("---"):
+            print(f"{_CYAN}{line}{_RESET}")
+        elif line.startswith("+"):
+            print(f"{_GREEN}{line}{_RESET}")
+        elif line.startswith("-"):
+            print(f"{_RED}{line}{_RESET}")
+        elif line.startswith("@@"):
+            print(f"{_CYAN}{line}{_RESET}")
+        else:
+            print(f" {line}")
+
+
 # ── Main ───────────────────────────────────────────────────────────────────
 
 def main():
@@ -315,15 +362,15 @@ def main():
             path.write_text(content, encoding="utf-8")
         print(f"\nDone. Wrote {1 + len(nested)} sidebar files.")
     else:
-        print(f"\n{'='*60}")
-        print(f"ROOT: {root_path.relative_to(wiki_root)}")
-        print(f"{'='*60}")
-        print(root_content)
-        for path, content in nested.items():
-            print(f"{'─'*60}")
-            print(f"NESTED: {path.relative_to(wiki_root)}")
-            print(f"{'─'*60}")
-            print(content)
+        all_files = [(root_path, root_content, "ROOT")] + [
+            (p, c, "NESTED") for p, c in nested.items()
+        ]
+        for filepath, new_content, kind in all_files:
+            label = filepath.relative_to(wiki_root)
+            print(f"\n{'='*60}")
+            print(f"{kind}: {label}")
+            print(f"{'='*60}")
+            _print_diff(filepath, new_content)
         print(f"\nPreview only. Use --write to save files.")
 
 
