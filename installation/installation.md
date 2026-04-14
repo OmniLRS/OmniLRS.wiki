@@ -1,5 +1,5 @@
 # Installation
-In this page we'll walk you through the installation process of our simulation. Since our simulation is built on top of IsaacSim, you will need an Nvidia GPU to run it.
+In this page we'll walk you through the installation process of our simulation. Since our simulation is built on top of Isaac Sim, you will need an Nvidia GPU to run it.
 
 Hardware requirement:
 - An Nvidia GPU:
@@ -69,7 +69,7 @@ Although not supported officially and not tested often, the install could also b
 
 ## Docker Installation
 
-Prerequisite: please follow the procedure [here](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_container.html) to install all the components required for the IsaacSim container instalation.
+Prerequisite: please follow the procedure [here](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_container.html) to install all the components required for the Isaac Sim container installation.
 
 Once you're all set, build the OmniLRS docker image:
 ```bash
@@ -84,14 +84,14 @@ See the [getting started](https://github.com/OmniLRS/OmniLRS/wiki/GettingStarted
 
 
 ## Native installation
-[TODO: update this section with Isaacsim 4.5]
+[TODO: update this section with Isaac Sim 4.5]
 
 [TODO: is GDAL still needed now that DEM data is downloaded in already processed format?]
 
-The first thing that needs to be done before we proceed with the native installation is to install IsaacSim via the "workstation install". We support two version 2023.1.1 and 4.1.0. Though we'd recommend sticking to **2023.1.1** as there are some issues with renderings in 4.1.0.
+The first thing that needs to be done before we proceed with the native installation is to install Isaac Sim via the "workstation install". We support two version 2023.1.1 and 4.1.0. Though we'd recommend sticking to **2023.1.1** as there are some issues with renderings in 4.1.0.
 
 > [!TIP]
-> If you're unsure on how to install IsaacSim, look-up the following: [How to install Isaac Sim.](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_workstation.html)
+> If you're unsure on how to install Isaac Sim, look-up the following: [How to install Isaac Sim.](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_workstation.html)
 
 Next here are the commands to install the dependencies and download the assets (we recommend that you run them one by one to adapt to any unforeseen issue in your system):
 

@@ -351,7 +351,7 @@ A request group defines a bundle of requests to execute, the type of assets to b
 Parameters:
 - `seed`: `(int)`, the seed to be used.
 - `collections`: `(str)`, the name of the folder in which the rocks are saved.
-- `use_point_instancer`: `(bool)`, if the assets should be generated with an instancer or not. <span style="color: red;">**Limitations of instancers in isaac sim**:</span> they do not work well with semantic information. Hence, if you want to collect semantic data, do not use them!
+- `use_point_instancer`: `(bool)`, if the assets should be generated with an instancer or not. <span style="color: red;">**Limitations of instancers in Isaac Sim**:</span> they do not work well with semantic information. Hence, if you want to collect semantic data, do not use them!
 - `parent`: `(str)`, to be set if another [request group](#request-group) if the parent of this one. Set to the name of that other [request group](#request-group).
 - `requests`: `list[request]`, the list of requests to be executed.
 

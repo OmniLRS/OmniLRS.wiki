@@ -13,9 +13,6 @@ Our base config is organized around 4 main files:
 - [rendering](../rendering/Rendering.md): Defines everything that relates to the rendering.
 - [physics](../physics/Physics.md): Defines everything that relates to the physics engine.
 
-> [!CAUTION]
-> The following assumes you are running ROS2 (or SpaceROS). While the code has ROS1 compatibility, we do not provide base configs or robots for ROS1.
-
 ## Example commands
 
 1. Run the OmniLRS docker container:
@@ -38,10 +35,10 @@ This default is equivalent to `/isaac-sim/python.sh run.py environment=lunalab` 
 ```
 
 > [!TIP]
-> The first time loading a scene can take a few minutes (depending on the scene and your hardware) due to isaacsim preparing the cache. Next loads will be much faster. 
+> The first time loading a scene can take a few minutes (depending on the scene and your hardware) due to Isaac Sim preparing the cache. Next loads will be much faster. 
 
 > [!TIP]
-> Once the simulation is fully loaded and the isaacsim asset tree is populated, select the 'Robots' and press 'F' on your keyboard: this will center the scene on the robot
+> Once the simulation is fully loaded and the Isaac Sim asset tree is populated, select the 'Robots' and press 'F' on your keyboard: this will center the scene on the robot
 
 > [!TIP]
 > To learn more about how to run different scenes and different rovers please refer to the [Wiki Configuration Page](https://github.com/OmniLRS/OmniLRS/wiki/Configuration)!
@@ -54,7 +51,7 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 ```
 
 > [!TIP]
-> You can run the default IsaacSim app from the OmniLRS docker container as well. This gives you the GUI with access to the OmniLRS assets folder and the same environment as the full OmniLRS simulation stack. Useful for editing USD assets, testing and working on small parts that don't require the full OmniLRS stack! Just run `/isaac-sim/runapp.sh`
+> You can run the default Isaac Sim app from the OmniLRS docker container as well. This gives you the GUI with access to the OmniLRS assets folder and the same environment as the full OmniLRS simulation stack. Useful for editing USD assets, testing and working on small parts that don't require the full OmniLRS stack! Just run `/isaac-sim/runapp.sh`
 
 ## More examples
 
@@ -83,4 +80,4 @@ please follow the ROS2 installation process in particular [this part](https://do
 > Make sure ROS2 is sourced **before running the simulation**.
 
 
-To run isaac use the same commands as above but replace the `/isaac-sim/python.sh` used in docker with `~/.local/share/ov/pkg/isaac_sim-2023.1.1/python.sh`
+To run Isaac Sim use the same commands as above but replace the `/isaac-sim/python.sh` used in docker with `~/.local/share/ov/pkg/isaac_sim-2023.1.1/python.sh`
