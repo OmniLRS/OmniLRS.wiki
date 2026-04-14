@@ -15,6 +15,106 @@ Upcoming environments:
 
 > All the environments are seeded and unique per seed. That means that they are also reproducible. Given a seed, the environment will always be the same.
 
+## Common Configuration
+All environments support the following configurations
+
+`static_assets_settings` allows adding static USD assets (rocks, landers, background meshes, etc.) to the scene.
+
+Arguments:
+- `root_path`: `(str)`, root prim path where static assets are spawned.
+- `parameters`: `(list(StaticAssetParameters))`, list of static assets to spawn.
+
+Each entry in `parameters` supports:
+- `asset_name`: `(str)`, unique name of the spawned static asset.
+- `usd_path`: `(str)`, path to the asset USD file.
+- `pose`:
+  - `position`: `(float,float,float)` x, y, z position in meters.
+  - `orientation`: `(float,float,float,float)` quaternion orientation.
+- `collision`: `(bool)`, whether collisions are enabled for the asset.
+
+Example:
+
+```yaml
+static_assets_settings:
+  root_path: "/StaticAssets"
+  parameters:
+    - asset_name: rock1
+      usd_path: USD_Assets/rocks/lunalab_rocks/rock_1/rock1.usd
+      pose:
+        position: [28, 19., 0.0]
+        orientation: [1, 0, 0, 1]
+      collision: True
+
+    - asset_name: lander
+      usd_path: USD_Assets/common/lander/Vikram/Vikram.usd
+      pose:
+        position: [25.7, 10.6, 0.2]
+        orientation: [0.5, 0.5 , 0.5, 0.5]   # w/x/y/z
+      collision: True
+
+    - asset_name: background_landscape
+      usd_path: Terrains/landscape_cropped/landscape_cropped.usd
+      pose:
+        position: [-20405.6, -9502.6, 561.8]
+        orientation: [0, 0, 0, 1]
+      collision: False
+```
+
+
+`monitoring_cameras_settings` allows defining fixed scene cameras for debugging, supervision, or any other purpose.
+
+Arguments:
+- `enabled`: `(bool)`, whether monitoring cameras are created.
+- `root_path`: `(str)`, root prim path where monitoring cameras are spawned.
+- `camera_definitions`: `(list(MonitoringCameraDefinition))`, list of camera configurations.
+
+Each entry in `camera_definitions` supports:
+- `name`: `(str)`, unique camera name.
+- `pose`:
+  - `position`: `(float,float,float)` x, y, z camera position.
+  - `orientation`: `(float,float,float,float)` camera quaternion orientation (format shown in the example).
+- `camera_params`:
+  - `focal_length`: `(float)` camera focal length.
+  - `horizontal_aperture`: `(float)` horizontal aperture.
+  - `vertical_aperture`: `(float)` vertical aperture.
+  - `fstop`: `(float)` lens f-stop value.
+  - `focus_distance`: `(float)` focus distance.
+  - `clipping_range`: `(list(float,float))` near and far clipping planes.
+- `ros2` (optional):
+  - `topic`: `(str)` ROS2 image topic.
+  - `frame_id`: `(str)` ROS2 frame id.
+- `type`: `(str)` output type (for example `Rgb`, `Depth`, `SemanticSegmentation`, `InstanceSegmentation`, `Normals`).
+- `resolution`: `(list(int,int))` image resolution as `[width, height]`.
+- `stream_frequency`: `(float)` streaming period in seconds.
+
+Example:
+```yaml
+monitoring_cameras_settings:
+  enabled: True
+  root_path: "/MonitoringCameras"
+  camera_definitions:
+    - name: "monitoring_camera"
+      pose:
+        position: [32.0, 22.0, 25.0]
+        orientation: [0.082948, 0.091931, 0.700333, 0.702995] # [x,y,z,w]
+      camera_params:
+        focal_length: 1.93
+        horizontal_aperture:  2.4
+        vertical_aperture: 1.8
+        fstop: 5.0
+        focus_distance: 10.0
+        clipping_range: [0.01, 1000000.0]
+      ros2: # these settings are only relevant if the mode is set to ROS2 (@cfg/config.yaml)
+        topic: "/monitoring/monitoring_camera"
+        frame_id: "monitoring_camera_id"
+      type: "Rgb" # make sure to have correct naming - eg. Rgb ; Depth ; SemanticSegmentation ; InstanceSegmentation ; Normals
+      resolution: [320, 240]
+      stream_frequency: 2.0 # s
+```
+> The monitoring_camera_settings are only implemented for mode `Yamcs`. @TODO (contributions welcome) for mode `ROS2`! 
+
+
+
 
 ## Lunalab
 

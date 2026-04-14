@@ -4,7 +4,7 @@
 <img src="media/deformation_engine_img/deformation.png" width=500>
 </center>
 
-Here, the docs give a brief explanation of deformation engine plugin. \
+This section gives a brief explanation of deformation engine plugin. \
 In hydra cfg file (see `cfg/environment/**.yaml`), you have specific lines for terrain deformation. 
 
 ```yaml
@@ -45,7 +45,7 @@ footprint:
     height: 0.1
 ```
 
-### Deform Constraint
+## Deform Constraint
 Here, you will specify the parameters for the constraint. \
 `*_deform_offset` refers to the distance between the projected wheel origin and the center of the deformation profile. \
 `deform_decay_ratio` is the decay parameter for deformation. \

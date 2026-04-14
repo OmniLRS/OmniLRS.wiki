@@ -2,7 +2,7 @@
 - [Previous (Environments)](environments)
 - [Deformation Engine](#deformation-engine)
   - [Footprint](#footprint)
-    - [Deform Constraint](#deform-constraint)
+  - [Deform Constraint](#deform-constraint)
   - [Depth Distribution](#depth-distribution)
   - [Boundary Distribution](#boundary-distribution)
   - [Force depth regression](#force-depth-regression)

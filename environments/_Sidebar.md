@@ -1,6 +1,7 @@
 ## Table of Contents
 - [Previous (Modes)](modes)
 - [Environments](#environments)
+  - [Common Configuration](#common-configuration)
   - [Lunalab](#lunalab)
   - [Lunaryard](#lunaryard)
   - [LargeScale](#largescale)
