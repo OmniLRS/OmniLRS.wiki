@@ -1,10 +1,9 @@
 ## Table of Contents
-- [Previous (Scene Interaction)](scene_interaction)
+- [Previous (Hydra)](hydra)
 - [Simulation Modes Configurations](#simulation-modes-configurations)
   - [Introduction](#introduction)
-  - [How to Hydra](#how-to-hydra)
-  - [ROS1](#ros1)
   - [ROS2](#ros2)
+  - [Yamcs Mission Control System](#yamcs-mission-control-system)
   - [Synthetic Data Generation](#synthetic-data-generation)
 - [Next (Environments)](environments)
 - [Back to Home](Home)

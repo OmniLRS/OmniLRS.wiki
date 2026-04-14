@@ -1,7 +1,6 @@
 ## Table of Contents
 - [Previous (Modes)](modes)
 - [Configurations](#configurations)
-  - [How to Hydra](#how-to-hydra)
   - [Environments Configs](#environments-configs)
     - [Lunalab](#lunalab)
     - [Lunaryard](#lunaryard)

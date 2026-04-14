@@ -2,94 +2,26 @@
 
 ## Introduction
 
-What are modes? Modes are wrappers that enable the user to interact with a base simulation environment in a particular way. This allows a single base environment, that exposes a given set of methods to manipulate it, to be used for different purposes.
-Say you want to use the lunalab to run a robotic task, you can use the ROS1 or ROS2 modes. But if you wanted to use this environment to generate a dataset for rock detection, you could use the SDG mode.
-In practice the base environment provides a set of method that allows different Modes to achieve what the user desires.
+Modes are wrappers that enable the user to interact with a base simulation environment in a particular way. This allows a single base environment, that exposes a given set of methods to manipulate it, to be used for different purposes.
+Say you want to use the lunalab to run a robotic task, you can use the `ROS2` mode. But if you want to use this environment to generate a dataset for rock detection, you can then use the `SDG` mode.
 
 As of now we support 3 modes:
-- ROS1: Noetic
-- ROS2: Foxy, or Humble, also compatible with SpaceROS!
+- ROS2: Humble (also compatible with SpaceROS!)
+- Yamcs: Mission Control System: control your rover as if it was actually on the Moon
 - SDG: Synthetic Data Generation
-
-> [!CAUTION]
-> As ROS1 is no longer supported, and is no longer shipped with the latest ubuntu releases, it will be phased out with future releases. Having both ROS1 and ROS2 creates more work when adding new features, but also makes docker container generation more complicated.
 
 >[!Note]
 > Future release will include:
 > - SDG_SLAM: A mode to generate image sequence to evaluate SLAM & 3D reconstruction algorithms.
 > - SDG_LRO: A mode to generate LRO like images to test different set of algorithms.
 
-## How to Hydra
-
-In short hydra allows to combined multiple .yaml file into a single configuration, it also allows to change the value of one of the file's parameters on the fly. Finally hydra provides a mean to perform simple operations inside a yaml file.
-
-Our default configuration is the following:
-```yaml
-defaults:
-  - environment: lunalab
-  - rendering: ray_tracing
-  - mode: ROS2
-  - physics: default_physics
-
-hydra:
-  output_subdir: null
-  run:
-    dir: .
-```
-
-This means that running:
-```bash
-python.sh run.py
-```
-
-Will result in running the simulation using the following configs:
-- cfg/environment/lunalab.yaml
-- cfg/rendering/ray_tracing.yaml
-- cfg/mode/ROS2.yaml
-- cfg/physics/default_physics.yaml
-
-To use a different mode one could run:
-```bash
-python.sh run.py mode=ROS1
-```
-This will load the `cfg/mode/ROS1.yaml` file instead of the ROS2 one.
-The same logic applies to the rest of the configs. 
-To override a single parameter one could run:
-```bash
-python.sh run.py mode=ROS2 mode.ROS_DOMAIN_ID=1
-```
-This will change the year of the starting date of the stellar engine.
-
-Now that you know hydra's basics, let's jump into how to configure the differt modes.
-
-
-## ROS1
-This mode launches the simulation in ROS1 mode. This means that both the robots and the labs inside the simulation will be running using ROS1 nodes. There is no specific parameters for it.
-
-Example:
-```yaml
-name: ROS1
-```
-
-> [!IMPORTANT]
-> - When loading a robot, make sure it's OmniGraphs (the recommended way to acquire sensors outputs for ROS) are ROS1 compatible.
-> - Do not source ROS1 when running this simulation.
-
->[!TIP]
-> Not sure what an Omnigraph is? Check [Nvidia's tutorial!](https://docs.omniverse.nvidia.com/extensions/latest/ext_omnigraph.html)
-
-This mode can be selected like so:
-```bash
-python.sh mode=ROS1
-```
-
 ## ROS2
-This mode launches the simulation in ROS2 mode. This means that both the robots and the labs inside the simulation will be running using ROS2 nodes. There are 3 available parameters:
+This mode launches the simulation in ROS2 mode. This means that both the robots and the environment inside the simulation will be running using ROS2 nodes. There are 3 available parameters:
 
 Arguments:
-- `name`: `(str)`, ROS2. It must be ROS2 nothing else.
-- `ROS_DOMAIN_ID`: `(int)`, A positive integer, denoting the ROS_DOMAIN_ID to use. Right now this is not functional.
-- `bridge_name`: `(str)`, either "foxy" or "humble". In the docker, the bridge must be humble. In a native installation, it can be either. It depends on which version of ROS2 is installed on your system.
+- `name`: `(str)`, ROS2. It must be ROS2 and nothing else.
+- `ROS_DOMAIN_ID`: `(int)`, A positive integer, denoting the ROS_DOMAIN_ID to use.
+- `bridge_name`: `(str)`, "humble" or future versions (to be implemented). 
 
 Example:
 ```yaml
@@ -99,17 +31,36 @@ bridge_name: humble
 ```
 
 > [!IMPORTANT]
-> - When loading a robot, make sure it's OmniGraphs (the recommended way to acquire sensors outputs for ROS) are ROS2 compatible. Not sure what they are? Check Nvidia's tutorials.
-> - Before running the simulation make sure ROS2 is sourced. If you are using the foxy bridge source foxy, if you are using the humble bridge, source humbe.
+> - When loading a robot, make sure the OmniGraphs in its USD are ROS2 compatible.
 > - If you don't see the ROS2 topics make sure you followed the procedure to change the DDS to FastDDS. See the Isaac Sim installation steps [here](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_ros.html). If this is happening in docker as well please let us know.
 
-This mode can be selected like so:
-```bash
-python.sh mode=ROS2
+
+## Yamcs Mission Control System
+This mode launches the simulation is Yamcs mode. All telecommands to control the rover can be sent via Yamcs. All telemetry coming from the rover simulation will be received by Yamcs. All telecommands and telemetry can then be visualized in the Yamcs Web and Grafana User Interfaces. This mode provides a realistic, mission-relevant interface to the simulation for operator training and mission operations development. 
+
+The settings must match the way the Yamcs server is configured. See [the Yamcs Demo repository](https://github.com/OmniLRS/yamcs-mission-control-pragyaan)
+
+Example:
+```yaml
+name: Yamcs
+instance_conf:
+  address: "localhost:8090"
+  instance: "workshop"
+  processor: "realtime"
+  tc_receive_address: "127.0.0.1"
+  tc_receive_port: 10025
+  url_full_nginx: "https://workshop.jaops.com/yamcs"
 ```
 
+Note: `url_full_nginx` is optional: it is a way to specify how to access the Yamcs server from outside (e.g if it is hosted in the cloud) but it is not needed for local development (when OmniLRS, Yamcs and any UI are all using localhost). 
+
+
+> [!IMPORTANT]
+> In this mode ROS2 functionalities are not available (don't even need ROS2 installed!). Make sure that the USD of the robot does not include any ROS2 OmniGraphs.
+
+
 ## Synthetic Data Generation
-This mode launches the simulation in synthetic data generation mode. It's meant to be used to create datasets for object detection or semantic segmentation. For that it builds on top of replicator's data-acquisition pipeline, the part of replicator that focuses on getting data from sensors. 
+This mode launches the simulation in synthetic data generation mode. It's meant to be used to create datasets for object detection or semantic segmentation. It builds on top of Nvidia's replicator data-acquisition pipeline, the part of replicator that focuses on getting data from sensors. 
 
 Arguments:
 - `num_images`: `(int)`, The total number of image to capture.
@@ -133,7 +84,7 @@ Supported annotators:
 > [!TIP]
 > The simulation will automatically save the intrisics of your cameras when initialized.
 
-If there is no camera in the scene by default you can also create one. To do so, you'll need to create a `camera_setting` object inside the mode config file.
+If there is no camera in the scene by default, you can also create one. To do so, you'll need to create a `camera_setting` object inside the mode config file.
 
 Arguments:
 - `camera_path`: `str`, The path at which the camera should be created.

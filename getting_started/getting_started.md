@@ -48,6 +48,7 @@ This default is equivalent to `/isaac-sim/python.sh run.py environment=lunalab` 
 # <in a new terminal>
 docker exec -it isaac-sim-omnilrs-container /bin/bash
 ros2 run teleop_twist_keyboard teleop_twist_keyboard
+# <or use the separate docker in [omnilrs_ros2_demo](https://github.com/OmniLRS/omnilrs_ros2_demo)>
 ```
 
 > [!TIP]

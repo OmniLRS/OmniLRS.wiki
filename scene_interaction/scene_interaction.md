@@ -1,6 +1,6 @@
-# Environments ROS 1 & 2 topics
+# Environments ROS 2 topics
 
-Our simulation provides an interface to alter the simulation's state through ROS topics. This will change in the future as it is likely that we will shift towards a ZeroMQ-based stack with a webserver so that more simulation parameters can be tuned.
+Our simulation provides an interface to alter the simulation's state through ROS2 topics. This will change in the future as it is likely that we will shift towards a ZeroMQ or Zenoh based stack with a webserver so that more simulation parameters can be tuned.
 
 > [!NOTE]
 > For most of these operations we should be using services rather than topics. We are fully aware of this, but Omniverse does not allow to easily compile custom services outside of so-called "extensions". This partially explain the planned move to ZeroMQ. We may also release an extension to address some of these shortcomings.
@@ -40,7 +40,7 @@ Topics offered by the lunalab in addition to the ones in [common](#common).
 - `/OmniLRS/Terrain/EnableRocks`: `(std_msgs/Bool)`, Displays rocks in the scene. Set to true to display.
 - `/OmniLRS/Terrain/RandomizeRocks`: `(std_msgs/Int32)`, Randomizes rocks. The value tells the samplers how many rocks should be generated. If you are using point-processes, the value will be discarded, and the samplers will rely on the densities that were given to them.
 
-### Lunaryard
+## Lunaryard
 Topics offered by the lunaryard in addition to the ones in [common](#common).
 - `/OmniLRS/Sun/Intensity`: `(std_msgs/Float32)`, The intensity of the sun. Arbitrary units.
 - `/OmniLRS/Sun/Pose`: `(geometry_msgs/Pose)`, The pose of the sun. Will only use the quaternions to get the elevation and azimuth.
@@ -51,7 +51,7 @@ Topics offered by the lunaryard in addition to the ones in [common](#common).
 - `/OmniLRS/Terrain/EnableRocks`: `(std_msgs/Bool)`, Displays rocks in the scene. Set to true to display.
 - `/OmniLRS/Terrain/RandomizeRocks`: `(std_msgs/Int32)`, Randomizes rocks. The value tells the samplers how many rocks should be generated. If you are using point-processes, the value will be discarded, and the samplers will rely on the densities that were given to them.
 
-### LargeScale
+## LargeScale
 Topics offered by the large scale environment in addition to the ones in [common](#common).
 - `/OmniLRS/Sun/Intensity`: `(std_msgs/Float32)`, The intensity of the sun. Arbitrary units.
 - `/OmniLRS/Sun/Pose`: `(geometry_msgs/Pose)`, The pose of the sun. Will only use the quaternions to get the elevation and azimuth.

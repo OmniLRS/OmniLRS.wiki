@@ -2,7 +2,9 @@
 <img src="./media/OmniLRSv3.png" width=520/>
 </center>
 
-Omniverse Lunar Robotics Simulator or OmniLRS, is a simulation tools developped jointly by the Space Robotics group from the University of Luxembourg (SpaceR), and the Space Robotics Lab from Tohoku University in Japan (SRL).
+# OmniLRS: Omniverse Lunar Robotics Simulator
+
+OmniLRS is powered by NVIDIA Omniverse Isaac Sim to provide visually realistic and physically accurate robotics simulation of lunar rovers.
 
 ## Simulation Environments Overview
 
@@ -13,7 +15,7 @@ Omniverse Lunar Robotics Simulator or OmniLRS, is a simulation tools developped 
 | **LargeScale**           |  <div style="width:230px">Semi procedural lunar environment. It uses real DEM to reconstuct the coarse terrain, usually 5meters per pixel and then uses procedural generation to augment it to 2.5cm per pixel. The terrain itself can be generated at a even higher resolution to smooth out shadows. This very fine terrain allows to reconstruct fine terrain features increasing the engineering value of the sim. The whole of this is bundled inside Geometry clip maps, allowing to render very large scenes.</div> | <img src="media/env_img/large_scale.png" width=520/>
 
 > [!NOTE]
-> This wiki is still under construction, if you are looking for something in particular that's not yet docummented please open an issue.
+> This wiki is still under construction, if you are looking for something in particular that is not yet docummented please open an issue.
 See the Sidebar for convenient navigation
 
 ## Editing This Wiki
