@@ -1,6 +1,6 @@
 # Configurations
 
-This section provide detailed explanations on how the simulation can be configured. To managed our configurations we rely on [hydra](https://hydra.cc/docs/intro/) a configuration manager. We'll start by getting familiar with Hydra.
+This section provide detailed explanations on how the simulation can be configured using Hydra (see [How to Hydra](hydra))
 
 To override a single parameter one could run:
 

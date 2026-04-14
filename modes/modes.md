@@ -15,6 +15,8 @@ As of now we support 3 modes:
 > - SDG_SLAM: A mode to generate image sequence to evaluate SLAM & 3D reconstruction algorithms.
 > - SDG_LRO: A mode to generate LRO like images to test different set of algorithms.
 
+This section provide detailed explanations on how the simulation can be configured using Hydra (see [How to Hydra](../hydra))
+
 ## ROS2
 This mode launches the simulation in ROS2 mode. This means that both the robots and the environment inside the simulation will be running using ROS2 nodes. There are 3 available parameters:
 
