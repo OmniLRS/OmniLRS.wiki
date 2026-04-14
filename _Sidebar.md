@@ -16,6 +16,8 @@
   - [Lunaryard](scene_interaction#lunaryard)
   - [LargeScale](scene_interaction#largescale)
 - [How to Hydra](hydra#how-to-hydra)
+  - [Concept](hydra#concept)
+  - [Examples](hydra#examples)
 - [Simulation Modes Configurations](modes#simulation-modes-configurations)
   - [Introduction](modes#introduction)
   - [ROS2](modes#ros2)

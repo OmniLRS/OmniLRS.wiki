@@ -1,5 +1,6 @@
 # How to Hydra
 
+## Concept
 Hydra allows combining multiple YAML files into a single configuration, changing the value of one of the file's parameters at runtime via the command line and performing simple logic operations inside the YAML file.
 
 Our default configuration is:
@@ -27,12 +28,14 @@ Will result in running the simulation using the following configs:
 - cfg/mode/ROS2.yaml
 - cfg/physics/default_physics.yaml
 
-To use a different mode one could run:
+## Examples
+To use a different mode, one could run:
 ```bash
 python.sh run.py mode=SDG
 ```
 This will load the `cfg/mode/SDG.yaml` file instead of the ROS2 one.
 The same logic applies to the rest of the configs. 
+
 To override a single parameter one could run:
 ```bash
 python.sh run.py mode=ROS2 mode.ROS_DOMAIN_ID=1
@@ -43,7 +46,6 @@ This will only change the ROS_DOMAIN_ID value in the ROS2 configuration
 python.sh run.py environment=lunaryard_20m environment.stellar_engine_settings.start_date.year=2023
 ```
 This will change the year of the starting date of the stellar engine.
-
 
 
 Now that you know Hydra's basics, jump into how it is used to configure the different [Modes](modes) and [Environments](environments).
