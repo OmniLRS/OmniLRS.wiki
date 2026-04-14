@@ -25,7 +25,7 @@ blender and provides 2 terrains that were scanned using a total station.
 
 This environment is compatible with deformable terrains!
 
-![Sample image lunalab](../media/env_img/lunalab.png)
+![Sample image lunalab](media/env_img/lunalab.png)
 
 
 Environment arguments:
@@ -47,7 +47,7 @@ The `lunaryard` is a procedural small-scale environment (from 10 to 80 meters) m
 
 This environment is compatible with deformable terrains!
 
-![Sample image lunaryard](../media/env_img/lunaryard_husky_ex1.png)
+![Sample image lunaryard](media/env_img/lunaryard_husky_ex1.png)
 
 Environment arguments:
 - `lab_length`: `(float)`, The length of the lab in meters. While there is no enforced limits we would recommend staying below 100 meters.
@@ -76,7 +76,7 @@ more resource intensive than the others, be it on the CPU, RAM, GPU, and VRAM.
 
 > This environment is **not** compatible with deformable terrains **yet**!
 
-![Sample image large scale](../media/env_img/large_scale.png)
+![Sample image large scale](media/env_img/large_scale.png)
 
 This environment offers significantly more configuration settings than the others. Though we would recommend not to change them.
 
