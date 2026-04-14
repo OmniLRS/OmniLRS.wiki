@@ -1,34 +1,29 @@
-# Configurations
+# Environments
 
-This section provide detailed explanations on how the simulation can be configured using Hydra (see [How to Hydra](hydra))
+This section provides detailed explanations on how the simulation can be configured using Hydra (see [How to Hydra](hydra))
 
-To override a single parameter one could run:
-
-Now that you know hydra's basics, let's jump into how to configure the different environments.
-## Environments Configs
-
-In the following we go through the different environments as well as the settings that can be used to tune them.
-Here is the list of default environments that can be generated:
-- The [Lunalab](#lunalab), an digital twin of the lunalab at the university of Luxembourg.
+We go through the different environments as well as the settings that can be used to tune them.
+The default environments that can be generated are:
+- The [Lunalab](#lunalab), a digital twin of the lunalab at the University of Luxembourg.
 - The [lunaryard](#lunaryard), a small procedural environment meant for basic testing.
-- The [large_scale](#largescale), a large scale semi-procedural environment meant for full fledged tests.
+- The [large_scale](#largescale), a large scale semi-procedural environment meant for full-fledged tests.
 
 Upcoming environments:
 - The `rover_scape` from NASA Ames, at the NASA ARC, CA, USA.
 - The `the_moon_rostock` from PTS space in Rostock's Airport, Germany.
 - The `confined_large_scale`, a visually large environment that allows for terrain deformation.
 
-> All the environments are seeded and unique per seed. That means that they are also reproducible. Given a seed the environment should always be the same.
+> All the environments are seeded and unique per seed. That means that they are also reproducible. Given a seed, the environment will always be the same.
 
 
-### Lunalab
+## Lunalab
 
 The `lunalab` environment is a replica of the Lunalab [1] from the University of Luxembourg. This 10.0 by 6.5 meter
-environment allows to test rovers at the uni of luxembourg. The ground is made of small basalt rocks, and can be used
+environment allows to test physical rovers in lunar relevant terrain and lighting conditions. The ground is made of small basalt rocks, and can be used
 to perform small scale tests prior to large scale testing in analog environments. This environment was modeled in
-blender and provides 2 terrain that were scanned using a total station.
+blender and provides 2 terrains that were scanned using a total station.
 
-> This environment is compatible with deformable terrains!
+This environment is compatible with deformable terrains!
 
 ![Sample image lunalab](../media/env_img/lunalab.png)
 
@@ -40,53 +35,53 @@ Environment arguments:
 - `ceiling_lights_on`: `(bool)`, If the ceiling lights should be turned on when the scene is loaded. True means the ceiling lights will be on.
 
 
-The lunaryard can be futher customized by using one of the following objects:
+The lunaryard can be further customized by using one of the following objects:
 - [Rock Generator](#extras-rocks), an object that can spawn rocks on the generated terrain.
 - [Terrain Generator](#extras-terrain), an object that is used to define how procedurally generated terrain look. It also allows to set the terrain deformation parameters as well as loading DEM.
 
 > A complete example of a lunalab environment configuration can be found in: `cfg/environment/lunalab.yaml`
 
-### Lunaryard
+## Lunaryard
 
-The `lunaryard` is a procedural small scale environment (from 10 to 80 meters) meant to perform simple tests with different algorithms. It's simplicity means it will easily run on most machines and will allow to perform basic debugging steps.
+The `lunaryard` is a procedural small-scale environment (from 10 to 80 meters) meant to perform simple tests with different algorithms. It's simplicity means it will easily run on most machines and will allow to develop iteratively more quickly.
 
-> This environment is compatible with deformable terrains!
+This environment is compatible with deformable terrains!
 
 ![Sample image lunaryard](../media/env_img/lunaryard_husky_ex1.png)
 
 Environment arguments:
 - `lab_length`: `(float)`, The length of the lab in meters. While there is no enforced limits we would recommend staying below 100 meters.
 - `lab_width`: `(float)`, The width of the lab in meters. While there is no enforced limits we would recommend staying below 100 meters.
-- `resolution`: `(float)`, The size of the pixels used to generate the map from which the terrain is derived. Also know as meters-per-pixel (mpp).
+- `resolution`: `(float)`, The size of the pixels used to generate the map from which the terrain is derived. Also known as meters-per-pixel (mpp).
 - `terrain_id`: `(int)`, The id of the terrain. More on that in [Terrain Generator](#extras-terrain).
-- `coordinates`: `(Coordinates)`, The [coordinates](#coordinates) of the terrain. This is used by the [stellar engine](#stellar-engine) to compute accurate sun and earth positions. 
-- `earth_elevation`: `(float)`, The elevation of the earth in degrees. Overwritten if the [stellar engine](#stellar-engine) is enabled.
-- `earth_azimuth`: `(float)`, The azimuth of the earth in degrees. Overwritten if the [stellar engine](#stellar-engine) is enabled.
-- `earth_distance`: `(float)`, The distance between the earth and the moon in meters (Give a non-scaled value). Overwritten if the [stellar engine](#stellar-engine) is enabled.
+- `coordinates`: `(Coordinates)`, The [coordinates](#coordinates) of the terrain. This is used by the [stellar engine](#stellar-engine) to compute accurate Sun and Earth positions. 
+- `earth_elevation`: `(float)`, The elevation of the Earth in degrees. Overwritten if the [stellar engine](#stellar-engine) is enabled.
+- `earth_azimuth`: `(float)`, The azimuth of the Earth in degrees. Overwritten if the [stellar engine](#stellar-engine) is enabled.
+- `earth_distance`: `(float)`, The distance between the Earth and the Moon in meters (Give a non-scaled value). Overwritten if the [stellar engine](#stellar-engine) is enabled.
 
-The lunaryard can be futher customized by using one of the following objects:
-- [Sun](#sun), an object allowing to tune the sun settings.
-- [Stellar Engine](#extra-sun), an object allowing to move the earth and sun based on the current time and coordinates on the moon.
+The lunaryard can be further customized by using one of the following objects:
+- [Sun](#sun), an object allowing to tune the Sun settings.
+- [Stellar Engine](#extra-sun), an object allowing to move the Earth and Sun based on the current time and coordinates on the Moon.
 - [Rock Generator](#extras-rocks), an object that can spawn rocks on the generated terrain.
 - [Terrain Generator](#extras-terrain), an object that is used to define how procedurally generated terrain look. It also allows to set the terrain deformation parameters as well as loading DEM.
 
 > A complete example of a lunaryard environment configuration can be found in: `cfg/environment/lunayard_20m.yaml`
 
 
-### LargeScale
+## LargeScale
 
 The `large_scale` environment is meant to fully test navigation and mapping algorithms. It offers the ability to perform
 very long traverses (20km+) while maintaining a locally very high resolution terrain mesh. This environment is a lot
 more resource intensive than the others, be it on the CPU, RAM, GPU, and VRAM.
 
-> This environment is **not** compatible with deformable terrains yet.
+> This environment is **not** compatible with deformable terrains **yet**!
 
 ![Sample image large scale](../media/env_img/large_scale.png)
 
 This environment offers significantly more configuration settings than the others. Though we would recommend not to change them.
 
 Environment arguments:
-- `seed`: `(int)`, The global seed for the configuration. It automatically sets all the other seeds involved in the generation of the environment. Can be overriden.
+- `seed`: `(int)`, The global seed for the configuration. It automatically sets all the other seeds involved in the generation of the environment. Can be overridden.
 - `crater_gen_seed`: `(int)`, Overrides the global seed.
 - `crater_gen_distribution_seed`: `(int)`, Overrides the global seed.
 - `crater_gen_metadata_seed`: `(int)`, Overrides the global seed.
@@ -97,7 +92,7 @@ Environment arguments:
 - `z_scale`: `(float)`, The scaling value for height of the terrains.
 - `block_size`: `(int)`, The size in meters of a terrain block.
 
-- `dbs_max_elements`: `(int)`, The maximum number of elements that can be stored in a databese.
+- `dbs_max_elements`: `(int)`, The maximum number of elements that can be stored in a database.
 - `dbs_save_to_disk`: `(bool)`, Whether the databases should be saved on disk. Not enabled yet.
 - `dbs_write_interval`: `(int)`, How often the databases should be wrote to disk after an update.
 
@@ -132,33 +127,33 @@ Environment arguments:
 > - All seeds can be individually overridden, but if not provided, the global seed is used by default.
 > - Queue sizes for the terrain generation process affect memory usage and parallelism performance.
 > - The geometry clip map parameters allow fine-tuning of how terrain is generated, interpolated, and shaded. Increasing the number of texels and reducing the resolution can have adverse effects on the update time of the terrain's visual mesh.
-> - In Isaac, colliders cannot be generated asynchronously from the main simulation thread. Hence, they are only generated when necessary. If your robot is using a "PhysX based lidar", it will not seen the terrain as the robot comes close to the edge of a collider. Use an "RTX-based lidar" instead.
+> - In Isaac Sim, colliders cannot be generated asynchronously from the main simulation thread. Hence, they are only generated when necessary. If your robot is using a "PhysX based lidar", it will not see the terrain as the robot comes close to the edge of a collider. Use an "RTX-based lidar" instead.
 
 
-The large scale environments can be futher customized by using one of the following objects:
-- [Sun](#sun), an object allowing to tune the sun settings.
-- [Stellar Engine](#extra-sun), an object allowing to move the earth and sun based on the current time and coordinates on the moon.
+The large scale environments can be further customized by using one of the following objects:
+- [Sun](#sun), an object allowing to tune the Sun settings.
+- [Stellar Engine](#extra-sun), an object allowing to move the Earth and Sun based on the current time and coordinates on the Moon.
 
 > A complete example of a large_scale environment configuration can be found in: `cfg/environment/largescale.yaml`
 
 
 ## Extras: Light Sources
 
-In the following we detail how the sun can be customized. This argument is only applicable to "open space" environments such as the [LargeScale](#largescale) and [Lunaryard](#lunaryard).
+In the following we detail how the Sun can be customized. This argument is only applicable to "open space" environments such as the [LargeScale](#largescale) and [Lunaryard](#lunaryard).
 
 ### Sun
 
 This allows to customize the default parameters for the Sun in the [LargeScale](#largescale) and [Lunaryard](#lunaryard) environments.
 
 Parameters:
-- `intensity`: `(float)`, The intensity of the sun light. The higher the value, the brighter the scene will be.
-- `angle`: `(float)`, The angle of the sun light in degrees. Note that this denotes the size of the sun in sky, not its azimuth or elevation. The larger the angle, the bigger the sun will appear.
-- `diffuse_multiplier`: `(float)`, A multiplier for the effect of the sun has on the diffuse response of materials. It can be used to create stronger flares by setting this value to 0.1 and multiplying the light intensity by 10.
-- `specular_multiplier`: `(float)`, A multiplier for the effect the sun has on the specular response of materials. It can be used to create stronger flares by setting this value to 0.1 and multiplying the light intensity by 10.
+- `intensity`: `(float)`, The intensity of the Sun light. The higher the value, the brighter the scene will be.
+- `angle`: `(float)`, The angle of the Sun light in degrees. Note that this denotes the size of the Sun in sky, not its azimuth or elevation. The larger the angle, the bigger the Sun will appear.
+- `diffuse_multiplier`: `(float)`, A multiplier for the effect the Sun has on the diffuse response of materials. It can be used to create stronger flares by setting this value to 0.1 and multiplying the light intensity by 10.
+- `specular_multiplier`: `(float)`, A multiplier for the effect the Sun has on the specular response of materials. It can be used to create stronger flares by setting this value to 0.1 and multiplying the light intensity by 10.
 - `color`: `((float, float, float))`, The color to be given to the light. Format is (R,G,B), with 0.0 <= R,G,B <= 1.0.
 - `temperature`: `(float)`, The temperature of the light source in Kelvin.
-- `azimuth`: `(float)`, The azimuth of the sun in degrees. If the [Stellar Engine](#stellar-engine) is enabled it will override this parameter.
-- `elevation`: `(float)`, The elevation of the sun in degrees. If the [Stellar Engine](#stellar-engine) is enabled it will override this parameter.
+- `azimuth`: `(float)`, The azimuth of the Sun in degrees. If the [Stellar Engine](#stellar-engine) is enabled it will override this parameter.
+- `elevation`: `(float)`, The elevation of the Sun in degrees. If the [Stellar Engine](#stellar-engine) is enabled it will override this parameter.
 
 Example:
 ```yaml
@@ -175,7 +170,7 @@ sun_settings:
 
 ### Coordinates
 
-This allows to set the coordinates of the [Lunaryard](#lunaryard) environment. The coordinate is used by the [Stellar Engine](#stellar-engine) to compute the position of the sun and earth for a given date.
+This allows to set the coordinates of the [Lunaryard](#lunaryard) environment. The coordinate is used by the [Stellar Engine](#stellar-engine) to compute the position of the Sun and Earth for a given date.
 
 Parameters:
 - `latitude`: `(float)`, The latitude of the environment in degrees.
@@ -190,7 +185,7 @@ coordinates:
 
 ### Date
 
-This allows to set the date of the [LargeScale](#largescale) and [Lunaryard](#lunaryard) environments. The date is used by the [Stellar Engine](#stellar-engine) to compute the position of the sun and earth for a given coordinate on the moon.
+This allows to set the date of the [LargeScale](#largescale) and [Lunaryard](#lunaryard) environments. The date is used by the [Stellar Engine](#stellar-engine) to compute the position of the Sun and Earth for a given coordinate on the Moon.
 
 Parameters:
 - `year`: `(int)`, The year.
@@ -212,9 +207,9 @@ Used inside the [Stellar Engine](#stellar-engine)'s configuration.
 
 ### Stellar Engine
 
-The Stellar uses both the [Date](#date) and the [Coordinates](#coordinates) to estimate the position of the sun and earth in the lunar sky.
+The Stellar uses both the [Date](#date) and the [Coordinates](#coordinates) to estimate the position of the Sun and Earth in the lunar sky.
 
-<span style="color: red;">**Known limitations**:</span> We use [skyfield] to compute the position of the earth and sun. This python library does not support well multi-segment ephemeris. Hence we recommend to use the ones provided with the sim.
+<span style="color: red;">**Known limitations**:</span> We use [skyfield] to compute the position of the Earth and Sun. This python library does not support well multi-segment ephemeris. Hence we recommend to use the ones provided with the sim.
 
 Parameters:
 - `start_date`: `(Date)`, a date as defined in [Date](#date-configuration).
@@ -252,7 +247,7 @@ stellar_engine_settings:
 
 In this section we provide some details regarding the distribution of rocks in the scene. This is only applicable to small scale environments such as the [Lunalab](#lunalab) or the [Lunaryard](#lunaryard). Large scale environments rely on different methods to generate and manage rocks.
 
-To generate rocks we rely 3 different objects. The base block is a [request](#request), it assigns a type of parameter to be randomized with a given distribution. A [group of requests](#request-group), that is a bundle of requests. And finally a [rock generation configuration](#rock-generation).
+To generate rocks we rely on 3 different objects. The base block is a [request](#request), it assigns a type of parameter to be randomized with a given distribution. A [group of requests](#request-group), that is a bundle of requests. And finally a [rock generation configuration](#rock-generation).
 How to set up these is explained below:
 - [request](#request)
 - [request group](#request-group)

@@ -15,7 +15,7 @@ As of now we support 3 modes:
 > - SDG_SLAM: A mode to generate image sequence to evaluate SLAM & 3D reconstruction algorithms.
 > - SDG_LRO: A mode to generate LRO like images to test different set of algorithms.
 
-This section provide detailed explanations on how the simulation can be configured using Hydra (see [How to Hydra](hydra))
+This section provides detailed explanations on how the simulation can be configured using Hydra (see [How to Hydra](hydra))
 
 ## ROS2
 This mode launches the simulation in ROS2 mode. This means that both the robots and the environment inside the simulation will be running using ROS2 nodes. There are 3 available parameters:
@@ -65,7 +65,7 @@ Note: `url_full_nginx` is optional: it is a way to specify how to access the Yam
 This mode launches the simulation in synthetic data generation mode. It's meant to be used to create datasets for object detection or semantic segmentation. It builds on top of Nvidia's replicator data-acquisition pipeline, the part of replicator that focuses on getting data from sensors. 
 
 Arguments:
-- `num_images`: `(int)`, The total number of image to capture.
+- `num_images`: `(int)`, The total number of images to capture.
 - `prim_path`: `(str)`, The path of a prim containing the camera. The scene will be traversed from here and the prims matching `camera_name` will be used to acquire data. Note, `camera_name` is a list. This can be used to do stereo imaging to train a depth network for instance.
 - `camera_name`: `(list(str))`, A list of camera name to acquire data from.
 - `camera_resolution`: `(list((int, int)))`, A list of camera resolutions. Must be the same length as `camera_name`.
@@ -94,7 +94,7 @@ Arguments:
 - `horizontal_aperture`: `float`, The horizontal aperture of the camera. In cm.
 - `vertical_aperture`: `float`, The vertical aperture. This is ignored, and the resolution is used instead.
 - `fstop`: `float`, The fstop of the camera, set to 0.0 to disable.
-- `focus_distance`: `float`, The focus distance in meters. Disabled if fstop is nulle.
+- `focus_distance`: `float`, The focus distance in meters. Disabled if fstop is null.
 - `clipping_range`: `((float, float))`, clipping range in meters.
 
 Example:

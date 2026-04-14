@@ -3,7 +3,7 @@
 In this page, we will explore how robots can be integrated to OmniLRS.
 
 > [!Note](#how-to-set-up-robots)
-> Isaac provides many ways to import, create, or modify existing robots. This can be done through a URDF importer, a mujoco importer, or an Onshape importet. Robots can also be rigged manually from within the UI. We encourage anyone non-familiar with Isaac Sim to [take a look at Isaac Sim's comprehensive suite of tutorials for ROS/ROS2](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_ros.html#).
+> Isaac provides many ways to import, create, or modify existing robots. This can be done through a URDF importer, a mujoco importer, or an Onshape importer. Robots can also be rigged manually from within the UI. We encourage anyone non-familiar with Isaac Sim to [take a look at Isaac Sim's comprehensive suite of tutorials for ROS/ROS2](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_ros.html#).
 
 ## Robots and where to find them
 
@@ -28,7 +28,7 @@ Available robots & sensor payloads:
 ## Changing the default robot used when starting an environment
 
 To change the default robot used when starting an environment, you need to edit the `robot_settings` inside the environment config.
-The `robot_settings` who defines the set of parameters managing robots provides the following set of parameters.
+The `robot_settings` that defines the set of parameters managing robots provides the following set of parameters.
 
 Arguments:
 - `uses_nucleus`: `(str)`, whether or not the robot loader should try to find the robot on Omniverse Nucleus cloud. True means the robot is on nucleus. False the robot is local.

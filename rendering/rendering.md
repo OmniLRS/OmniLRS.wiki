@@ -7,7 +7,7 @@ In the following we will go over the different configurations available to you t
 Let's start by what they are. RTXRealTime is has it's name imply, a high FPS renderer that trades some of the rendering quality to push more frames per second. The RTXInteractive renderer makes less compromises on the rendering quality and hence the overall quality of rendered frame is higher at the cost of slower render time.
 
 > [!Note]
-> We only expose a few parameters of the fairly large amount available to tune. They should be expended when time allows.
+> We only expose a few parameters of the fairly large amount available to tune. They should be expanded when time allows.
 
 Arguments:
 - `samples_per_pixel_per_frame`: (`int`), RTXInteractive only.
@@ -49,7 +49,7 @@ Arguments:
 - `scale`: (float), The scale of the flare. 0 disables it.
 - `blades`: (int), Number of blade used when simulating the flares.
 - `aperture_rotation`: (float), Rotation of the lens' aperture.
-- `sensor_diagona`l: (float), Size of the diagonal of the sensor used to simulate the flares.
+- `sensor_diagonal`: (float), Size of the diagonal of the sensor used to simulate the flares.
 - `sensor_aspect_ratio`: (float), Aspect ratio of the sensor used to simulate the flares.
 - `fstop`: (float), fstop of the lens used to simulate the flares.
 - `focal_length`: (float), Focal length of the lens used to simulate the flares.

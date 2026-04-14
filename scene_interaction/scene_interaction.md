@@ -3,7 +3,7 @@
 Our simulation provides an interface to alter the simulation's state through ROS2 topics. This will change in the future as it is likely that we will shift towards a ZeroMQ or Zenoh based stack with a webserver so that more simulation parameters can be tuned.
 
 > [!NOTE]
-> For most of these operations we should be using services rather than topics. We are fully aware of this, but Omniverse does not allow to easily compile custom services outside of so-called "extensions". This partially explain the planned move to ZeroMQ. We may also release an extension to address some of these shortcomings.
+> For most of these operations we should be using services rather than topics. We are fully aware of this, but Omniverse does not allow to easily compile custom services outside of so-called "extensions". This partially explains the planned move to ZeroMQ. We may also release an extension to address some of these shortcomings.
 
 ## Common
 Rendering topics:
@@ -36,28 +36,28 @@ Topics offered by the lunalab in addition to the ones in [common](#common).
 - `/OmniLRS/CeilingLights/TurnOn`: `(std_msgs/Bool)`, Turns on or off the ceiling lights. True turns the ceiling lights on.
 - `/OmniLRS/CeilingLights/Intensity`: `(std_msgs/Float32)`, Intensity of the ceiling lights. Arbitrary units.
 - `/OmniLRS/OmniLRS/Curtains/Extend`: `(std_msgs/Bool)`, Extends the curtains in the lab. True extends the curtains, false folds them.
-- `/OmniLRS/Terrain/Switch`: `(std_msgs/Int32)`, Changes the terrain. If the value is positive the terrain will be taken out of the folder given to the terrain_manager. If the value is negative, a random procedural terrain is generated. If the value is positive, and exceeds the number of terrains availabe this will result in an error.
+- `/OmniLRS/Terrain/Switch`: `(std_msgs/Int32)`, Changes the terrain. If the value is positive the terrain will be taken out of the folder given to the terrain_manager. If the value is negative, a random procedural terrain is generated. If the value is positive, and exceeds the number of terrains available this will result in an error.
 - `/OmniLRS/Terrain/EnableRocks`: `(std_msgs/Bool)`, Displays rocks in the scene. Set to true to display.
 - `/OmniLRS/Terrain/RandomizeRocks`: `(std_msgs/Int32)`, Randomizes rocks. The value tells the samplers how many rocks should be generated. If you are using point-processes, the value will be discarded, and the samplers will rely on the densities that were given to them.
 
 ## Lunaryard
 Topics offered by the lunaryard in addition to the ones in [common](#common).
-- `/OmniLRS/Sun/Intensity`: `(std_msgs/Float32)`, The intensity of the sun. Arbitrary units.
-- `/OmniLRS/Sun/Pose`: `(geometry_msgs/Pose)`, The pose of the sun. Will only use the quaternions to get the elevation and azimuth.
-- `/OmniLRS/Sun/Color`: `(std_msgs/ColorRGBA)`, The color of the sun, in the 0,1 range.
-- `/OmniLRS/Sun/ColorTemperature`: `(std_msgs/Float32)`, The color temperature of the sun in Kelvin.
-- `/OmniLRS/Sun/AngularSize`: `(std_msgs/Float32)`, The size of the sun as an angular value in degrees. Usually 0.53 degrees.
-- `/OmniLRS/Terrain/Switch`: `(std_msgs/Int32)`, Changes the terrain. If the value is positive the terrain will be taken out of the folder given to the terrain_manager. If the value is negative, a random procedural terrain is generated. If the value is positive, and exceeds the number of terrains availabe this will result in an error.
+- `/OmniLRS/Sun/Intensity`: `(std_msgs/Float32)`, The intensity of the Sun. Arbitrary units.
+- `/OmniLRS/Sun/Pose`: `(geometry_msgs/Pose)`, The pose of the Sun. Will only use the quaternions to get the elevation and azimuth.
+- `/OmniLRS/Sun/Color`: `(std_msgs/ColorRGBA)`, The color of the Sun, in the 0,1 range.
+- `/OmniLRS/Sun/ColorTemperature`: `(std_msgs/Float32)`, The color temperature of the Sun in Kelvin.
+- `/OmniLRS/Sun/AngularSize`: `(std_msgs/Float32)`, The size of the Sun as an angular value in degrees. Usually 0.53 degrees.
+- `/OmniLRS/Terrain/Switch`: `(std_msgs/Int32)`, Changes the terrain. If the value is positive the terrain will be taken out of the folder given to the terrain_manager. If the value is negative, a random procedural terrain is generated. If the value is positive, and exceeds the number of terrains available this will result in an error.
 - `/OmniLRS/Terrain/EnableRocks`: `(std_msgs/Bool)`, Displays rocks in the scene. Set to true to display.
 - `/OmniLRS/Terrain/RandomizeRocks`: `(std_msgs/Int32)`, Randomizes rocks. The value tells the samplers how many rocks should be generated. If you are using point-processes, the value will be discarded, and the samplers will rely on the densities that were given to them.
 
 ## LargeScale
 Topics offered by the large scale environment in addition to the ones in [common](#common).
-- `/OmniLRS/Sun/Intensity`: `(std_msgs/Float32)`, The intensity of the sun. Arbitrary units.
-- `/OmniLRS/Sun/Pose`: `(geometry_msgs/Pose)`, The pose of the sun. Will only use the quaternions to get the elevation and azimuth.
-- `/OmniLRS/Sun/Color`: `(std_msgs/ColorRGBA)`, The color of the sun, in the 0,1 range.
-- `/OmniLRS/Sun/ColorTemperature`: `(std_msgs/Float32)`, The color temperature of the sun in Kelvin.
-- `/OmniLRS/Sun/AngularSize`: `(std_msgs/Float32)`, The size of the sun as an angular value in degrees. Usually 0.53 degrees.
+- `/OmniLRS/Sun/Intensity`: `(std_msgs/Float32)`, The intensity of the Sun. Arbitrary units.
+- `/OmniLRS/Sun/Pose`: `(geometry_msgs/Pose)`, The pose of the Sun. Will only use the quaternions to get the elevation and azimuth.
+- `/OmniLRS/Sun/Color`: `(std_msgs/ColorRGBA)`, The color of the Sun, in the 0,1 range.
+- `/OmniLRS/Sun/ColorTemperature`: `(std_msgs/Float32)`, The color temperature of the Sun in Kelvin.
+- `/OmniLRS/Sun/AngularSize`: `(std_msgs/Float32)`, The size of the Sun as an angular value in degrees. Usually 0.53 degrees.
 
 Examples:
 ```bash
@@ -69,7 +69,7 @@ ros2 topic pub --once /OmniLRS/Terrain/RandomizeRocks std_msgs/msg/Int32 data:\ 
 ros2 topic pub --once /OmniLRS/Terrain/EnableRocks std_msgs/msg/Bool data:\ 1
 # Change terrain
 ros2 topic pub --once /OmniLRS/Terrain/Switch std_msgs/msg/Int32 data:\ -1
-# Changes the sun's color to purple
+# Changes the Sun's color to purple
 ros2 topic pub --once /OmniLRS/Sun/Color std_msgs/msg/ColorRGBA "{'r':1.0, 'g':0.0, 'b':1.0, 'a':0.0}"
 # Reset all the robots
 ros2 topic pub /OmniLRS/Robots/ResetAll std_msgs/msg/Empty 
