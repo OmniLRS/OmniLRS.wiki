@@ -1,5 +1,5 @@
 <center>
-<img src="./media/OmniLRSv3.png" width=520/>
+<img src="media/OmniLRSv3.png" width=520/>
 </center>
 
 # OmniLRS: Omniverse Lunar Robotics Simulator

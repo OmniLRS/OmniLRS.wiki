@@ -74,7 +74,7 @@ The `large_scale` environment is meant to fully test navigation and mapping algo
 very long traverses (20km+) while maintaining a locally very high resolution terrain mesh. This environment is a lot
 more resource intensive than the others, be it on the CPU, RAM, GPU, and VRAM.
 
-> This environment is **not** compatible with deformable terrains **yet**!
+> This environment is **NOT** compatible with deformable terrains **YET**!
 
 ![Sample image large scale](media/env_img/large_scale.png)
 
@@ -247,20 +247,20 @@ stellar_engine_settings:
 
 In this section we provide some details regarding the distribution of rocks in the scene. This is only applicable to small scale environments such as the [Lunalab](#lunalab) or the [Lunaryard](#lunaryard). Large scale environments rely on different methods to generate and manage rocks.
 
-To generate rocks we rely on 3 different objects. The base block is a [request](#request), it assigns a type of parameter to be randomized with a given distribution. A [group of requests](#request-group), that is a bundle of requests. And finally a [rock generation configuration](#rock-generation).
-How to set up these is explained below:
-- [request](#request)
-- [request group](#request-group)
-- [rock generation configuration](#rock-generation)
+To generate rocks we need 3 different objects:
+- A [request](#request): the base block. It assigns a type of parameter to be randomized according to a given distribution. 
+- A [group of requests](#request-group): several requests grouped together. 
+- A [rock generation configuration](#rock-generation) that makes use of requests in a structured way.
+
 
 ### Request
-A request allows to set a given parameter of the rocks to be randomized. As of now, we only randomize so called `xformOp`s. These are a set of geometric transformation that control the scale, rotation, and translation of assets in OpenUSD. A request applies a statistical distribution, like a `uniform` distribution on a geometric primitive, or a digital elevation map. The axes on which the randomization should be applied can also be selected.
+A request allows to set a given parameter of the rocks to be randomized. As of now, we only randomize so called `xformOp`s. These are a set of geometric transformation that control the scale, rotation, and translation of assets in OpenUSD. A request applies a statistical distribution (e.g. a `uniform` distribution) on a geometric primitive, or a digital elevation map. The axes on which the randomization are applied can be selected.
 
 Parameters:
 - `attribute`: `(str)`, The name of the attribute to be randomized. Can be `Scale`, `Orientation`, or `Position`.
 - `axes`: `(list)`, The axis of the selected attribute to be randomized. A list containing `x`, `y`, `z`, `w`. Note that the orientation is always defined as a quaternion. Aggregating multiple dimmensions i.e. writing `xyz` means that the values for `x` `y` and `z` will be the same.
 - `num`: `(int)`, The number of points to be generated. If there is a PointProcess, or a ClusterPointProcess inside the same [request group](#request-group) this parameter should not be set. If there is none, it should be similar for all requests within the same [request group](#request-group).
-- `inherit_parents`: `(bool)`, If the distribution has a parent distribution. This is only applicable to "ClusterPointProcesses" kind of distributions.
+- `inherit_parents`: `(bool)`, If the distribution has a parent distribution. This is only applicable to the "ClusterPointProcesses" kind of distribution.
 - `layer`: `str`, the layer object to sample on. More info is given [here](#request-layers).
 - `sampler`: `str`, the sampler object to sample from. More info is given [here](#request-samplers)
 
@@ -348,7 +348,7 @@ medium_rocks:
             randomization_space: 1
             mpp_resolution: ${.......lunaryard_settings.resolution}
 
-        req_random_z_rot: # Randomize Z orientation
+        req_random_z_rot: # Randomize Z orientation (Yaw)
           attribute: Orientation
           axes: ["x", "y", "z", "w"]
           layer:
@@ -378,7 +378,7 @@ medium_rocks:
 ```
 
 
-### Rock Generation
+### Rock Generation Configuration
 
 This aggregates multiple requests groups.
 
@@ -572,3 +572,6 @@ rocks_settings:
             randomization_space: 1
             seed: ${.......seed}
 ```
+
+
+@TODO (contributions very welcome) add screenshots to illustrate the effect of these rock settings
