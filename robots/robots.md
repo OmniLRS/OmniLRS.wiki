@@ -1,11 +1,11 @@
-# How to set up Robots!?
+# Robots
 
-This sectione explains how robots are integrated to OmniLRS.
+This section explains how robots are integrated to OmniLRS.
 
 > [!NOTE](#how-to-set-up-robots)
 > Isaac Sim provides many ways to import, create, or modify existing robots. This can be done through a URDF importer, a mujoco importer, or an Onshape importer. Robots can also be rigged manually from within the UI. We encourage anyone non-familiar with Isaac Sim to [take a look at Isaac Sim's comprehensive suite of tutorials](https://docs.isaacsim.omniverse.nvidia.com/latest/importer_exporter/importer_exporter_tutorials.html).
 
-## Robots and where to find them
+## Robots and Where to Find Them
 
 By default, we provide two robots to be used in the simulation. These are generic non-space robots.
 The reasoning behind that is that Space hardware is so unique that end-users would first start using such generic off-the-shelf robots and then move to using their highly specialized as design progresses.
@@ -25,9 +25,9 @@ Available robots & sensor payloads:
 > [!NOTE]
 > This list will grow in the coming month as we try more robots onto it. We are planning on adding Leo Rovers and Quadrupeds in the near future.
 
-## Changing the default robot used when starting an environment
+## Selecting the Robot
 
-To change the default robot used when starting an environment, you need to edit the `robot_settings` inside the environment config.
+To select the robot used when starting a simulation, you need to edit the `robot_settings` inside the environment config.
 
 Arguments:
 - `robots_root`: `(str)`, The path where the robot is generated in the scene.
@@ -64,6 +64,7 @@ robots_settings:
     base_link: "base_link"
     target_links: ["front_left_wheel_link", "front_right_wheel_link", "rear_left_wheel_link", "rear_right_wheel_link"]
 ```
+## Additional Arguments
 
 In `Yamcs` mode, these additional arguments are used to better simulate the rover's behavior:
 - `dimensions`: used for computing driving parameters

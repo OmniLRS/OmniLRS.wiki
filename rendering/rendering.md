@@ -1,6 +1,6 @@
 # Rendering Configuration
 
-In the following we will go over the different configurations available to you to tweak the rendering in the simulation.
+This section presents the configurations available to you to tweak the rendering in the simulation.
 
 ## RTXRealTime & RTXInteractive
 
@@ -42,7 +42,7 @@ renderer:
 
 ## Lens Flares
 
-Should you want to make Michael Bay proud, you may be interested in adding lens flares. Though lens flares in isaac are pretty basic, so not sure he'll be that impressed. Regardless, here are the available settings!
+Should you want to make Michael Bay proud, you may be interested in adding lens flares. Though lens flares in Isaac Sim are still pretty basic, so not sure he'll be that impressed. Regardless, here are the available settings!
 
 Arguments:
 - `enable`: (bool), Set to true to enable the lens flare effect.
@@ -55,7 +55,7 @@ Arguments:
 - `focal_length`: (float), Focal length of the lens used to simulate the flares.
 
 > [!Note]
-> These camera parameters are completely independent of the ones you have inside the scene's cameras.
+> These camera parameters are completely independent of the ones you have inside the scene's other cameras.
 
 Example:
 ```yaml

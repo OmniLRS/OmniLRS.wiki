@@ -178,6 +178,10 @@ more resource intensive than the others, be it on the CPU, RAM, GPU, and VRAM.
 
 ![Sample image large scale](media/env_img/large_scale.png)
 
+Several South Pole DEMs can be chosen as the basis for the largescale terrain generation process. On top of these base DEMs, higher resolution craters and rocks will be added by OmniLRS.  
+![South Pole DEM Mosaic](media/env_img/SouthPoleDEM_mosaic.png)
+
+
 This environment offers significantly more configuration settings than the others. Though we would recommend not to change them.
 
 Environment arguments:
