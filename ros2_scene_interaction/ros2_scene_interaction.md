@@ -1,4 +1,4 @@
-# Environments ROS 2 topics
+# ROS 2 Specifics: Scene Interaction Topics
 
 Our simulation provides an interface to alter the simulation's state through ROS2 topics. This will change in the future as it is likely that we will shift towards a ZeroMQ or Zenoh based stack with a webserver so that more simulation parameters can be tuned.
 

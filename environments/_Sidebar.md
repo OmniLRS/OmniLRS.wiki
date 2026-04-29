@@ -1,5 +1,5 @@
 ## Table of Contents
-- [Previous (Modes)](modes)
+- [Previous (Hydra)](hydra)
 - [Environments](#environments)
   - [Common Configuration](#common-configuration)
   - [Lunalab](#lunalab)
@@ -14,5 +14,5 @@
     - [Request](#request)
     - [Request Group](#request-group)
     - [Rock Generation Configuration](#rock-generation-configuration)
-- [Next (Deformation Engine)](deformation_engine)
+- [Next (Robots)](robots)
 - [Back to Home](Home)

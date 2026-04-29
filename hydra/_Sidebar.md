@@ -1,7 +1,7 @@
 ## Table of Contents
-- [Previous (Scene Interaction)](scene_interaction)
+- [Previous (Getting Started)](getting_started)
 - [How to Hydra](#how-to-hydra)
   - [Concept](#concept)
   - [Examples](#examples)
-- [Next (Modes)](modes)
+- [Next (Environments)](environments)
 - [Back to Home](Home)
