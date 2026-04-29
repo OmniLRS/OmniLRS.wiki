@@ -1,4 +1,4 @@
-# Getting started:
+# Getting started
 
 In this page we'll explore how you can start a simulation!
 

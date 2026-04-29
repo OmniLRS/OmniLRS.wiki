@@ -2,7 +2,7 @@
 
 This section explains how robots are integrated to OmniLRS.
 
-> [!NOTE](#how-to-set-up-robots)
+> [!NOTE]
 > Isaac Sim provides many ways to import, create, or modify existing robots. This can be done through a URDF importer, a mujoco importer, or an Onshape importer. Robots can also be rigged manually from within the UI. We encourage anyone non-familiar with Isaac Sim to [take a look at Isaac Sim's comprehensive suite of tutorials](https://docs.isaacsim.omniverse.nvidia.com/latest/importer_exporter/importer_exporter_tutorials.html).
 
 ## Robots and Where to Find Them
@@ -20,10 +20,15 @@ Available robots & sensor payloads:
   - Velodyne VLP16 + RGB Left + RGB Right + IMU: `ros2_jackal_PhysX_vlp16_stereo.usd`
 
 > [!CAUTION]
-> These robots are ROS2 capable only. Their omnigraphs are setup for ROS2. This makes them compatible with SpaceROS.
+> The USD of these robots include omnigraphs for ROS2. This makes them compatible with SpaceROS.
+> When using the mode=Yamcs, use the USD with 'no_graph' in the name, e.g. 
+> usd_path: assets/USD_Assets/robots/pragyaan/nograph_pragyaan.usd  
 
 > [!NOTE]
-> This list will grow in the coming month as we try more robots onto it. We are planning on adding Leo Rovers and Quadrupeds in the near future.
+> This list of robots will grow in the coming month as more robots are contributed into OmniLRS. We are planning on adding Leo Rovers and Quadrupeds in the near future.
+
+> [!IMPORTANT]
+> the USD containing the robot must be structured with the name of the robot as the top-level prim and set to 'default prim'. It cannot be nested under other prims (such as Root or World). 
 
 ## Selecting the Robot
 
@@ -33,8 +38,6 @@ Arguments:
 - `robots_root`: `(str)`, The path where the robot is generated in the scene.
 - `parameters`: `(RobotsParameters)`, parameters defining a robot (see below).
 
-> [!IMPORTANT]
-> To simplify (and sanitize), from OmniLRS v3 we only support one robot at a time. If your use case requires more than one robot, open an issue explaining your use case!
 
 To define a robot, use the following arguments:
 - `robot_name`: `(str)`, the name of the robot. It's mostly used to teleport it or reset it.
@@ -44,11 +47,6 @@ To define a robot, use the following arguments:
   - `orientation`: `(float,float,float,float)` w, x, y, z quaternion.
 - `base_link`: `(str)` core link that defines the position of the robot
 - `target_links`: `(list(str))` The links used to compute the deformation forces when derforming terrains.
-
-> [!IMPORTANT]
-> For the large scale environments the position and orientation of the robot is ignored and the `starting_position` parameter is used instead.
-> The Z position of the robot is computed automatically.
-
 
 Example:
 ```yaml
@@ -63,6 +61,29 @@ robots_settings:
     base_link: "base_link"
     target_links: ["front_left_wheel_link", "front_right_wheel_link", "rear_left_wheel_link", "rear_right_wheel_link"]
 ```
+
+> [!IMPORTANT]
+> For the large scale environments the position and orientation of the robot is ignored and the `starting_position` parameter is used instead.
+> The Z position of the robot is computed automatically.
+
+> [!IMPORTANT]
+> To simplify (and sanitize), from OmniLRS v3 we only support one robot at a time. If your use case requires more than one robot, open an issue explaining your use case!
+
+## Default Robots
+
+Since an environment is not much use without a robot, environment configuration files in `cfg/environment` typically include a default robot with the key `robot_settings`
+
+However, common use cases require changing the robot or changing the settings of that robot often (e.g the starting pose of the robot) while the rest of the environment configuration stays the same. 
+
+For that purpose, define a separate robot configuration in `cfg/robot` and start the simulation by specifying `robot=your_config`, e.g:
+
+`isaacpy run.py environment=lunaryard robot=pragyaan`
+
+Under the hood, at runtime, that robot config is inserted into the environment config. 
+if `robot_settings` is already specified in the environment config, it is optional to use a robot config.
+And if both are specified: the robot_settings in the environment config will be overwritten by the robot_settings in the robot config
+
+
 ## Additional Arguments
 
 In `Yamcs` mode, these additional arguments are used to better simulate the rover's behavior:
@@ -100,7 +121,3 @@ imu_sensor_path: "/Robots/pragyaan/base_link/Imu_Sensor"
 turn_speed_coef: 19
 solar_panel_joint: "solarJoint"  # finds it within the main robot articulation
 ```
-
-
-> [!IMPORTANT]
-> the USD containing the robot must be structured with the name of the robot as the top-level prim and set to 'default prim'. It cannot be nested under other prims (such as Root or World). 

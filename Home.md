@@ -4,7 +4,7 @@
 
 # OmniLRS: Omniverse Lunar Robotics Simulator
 
-OmniLRS is powered by NVIDIA Omniverse Isaac Sim to provide visually realistic and physically accurate robotics simulation of lunar rovers.
+OmniLRS is powered by NVIDIA Isaac Sim and NVIDIA Omniverse libraries to provide visually realistic and physically accurate robotics simulation of lunar rovers.
 
 ## Simulation Environments Overview
 

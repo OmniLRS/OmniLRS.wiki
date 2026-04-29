@@ -184,13 +184,10 @@ Several South Pole DEMs can be chosen as the basis for the largescale terrain ge
 
 This environment offers significantly more configuration settings than the others. Though we would recommend not to change them.
 
-Memo of relationship between some key parameters: 
-
-`block_size (m)` side length of one HR-DEM tile. The fundamental grid unit shared by the High Resolution DEM, the rock DataBase, and the colliders.
-
-`hr_dem_num_blocks (count)` how many tiles around the rover are populated (with crater + interpolation work) on each side. Populated fine-mesh area = `(2 * hr_dem_num_blocks + 1)  *  block_size` per side.
-
-`block_span` (per rock generator, count) how many tiles around the rover the rock sampler covers on each side. Rock region = `(2 * block_span + 1)  *  block_size` per side. Must satisfy `block_span ≤ hr_dem_num_blocks`, otherwise rocks land outside the populated DEM and will appear to float at z=0.
+> Memo of relationship between some key parameters: 
+> - `block_size (m)` side length of one HR-DEM tile. The fundamental grid unit shared by the High Resolution DEM, the rock DataBase, and the colliders.
+> - `hr_dem_num_blocks (count)` how many tiles around the rover are populated (with crater + interpolation work) on each side. Populated fine-mesh area = `(2 * hr_dem_num_blocks + 1)  *  block_size` per side.
+> - `block_span` (per rock generator, count) how many tiles around the rover the rock sampler covers on each side. Rock region = `(2 * block_span + 1)  *  block_size` per side. Must satisfy `block_span ≤ hr_dem_num_blocks`, otherwise rocks are positioned outside the populated DEM and will appear to float at z=0.
 
 
 
