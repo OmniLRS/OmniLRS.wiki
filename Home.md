@@ -6,6 +6,10 @@
 
 OmniLRS is powered by NVIDIA Isaac Sim and NVIDIA Omniverse libraries to provide visually realistic and physically accurate robotics simulation of lunar rovers.
 
+<center>
+<img src="media/OmniLRS_HuskySouthPole.png" width=1080/>
+</center>
+
 ## Simulation Environments Overview
 
 |  <div style="width:70px">Name</div>  |  <div style="width:230px">Description</div>  | Images            |
@@ -16,7 +20,7 @@ OmniLRS is powered by NVIDIA Isaac Sim and NVIDIA Omniverse libraries to provide
 
 > [!NOTE]
 > This wiki is still under construction, if you are looking for something in particular that is not yet documented please open an issue.
-See the Sidebar for convenient navigation
+> See the Sidebar for convenient navigation
 
 ## Editing This Wiki
 
