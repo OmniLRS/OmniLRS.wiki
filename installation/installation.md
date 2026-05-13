@@ -21,11 +21,11 @@ Operating System:
 git clone git@github.com:OmniLRS/OmniLRS.git
 cd OmniLRS
 ```
-2. Init the submodule
+2. Init the WorldBuilder submodule
 ```bash
-# Pulls WorldBuilder
 git submodule init
 git submodule update
+git config submodule.recurse true  # makes sure all future git pulls also update the submodule
 ```
 3. Install Git LFS (only needed once per user per machine. Skip if you already have Git LFS installed)
 ```bash
