@@ -81,7 +81,7 @@ Once you're all set, build the OmniLRS docker image:
 
 That's it! (make sure you downloaded the assets in the [Common Installation Steps](#common-installation-steps) above)
 
-See the [getting started](https://github.com/OmniLRS/OmniLRS/wiki/GettingStarted) instructions to learn more about starting the simulation.
+See the [getting started](https://github.com/OmniLRS/OmniLRS/wiki/getting_started#getting-started) instructions to learn more about starting the simulation.
 
 
 ## Native installation
