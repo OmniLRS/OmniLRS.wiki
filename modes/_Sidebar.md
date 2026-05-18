@@ -5,5 +5,5 @@
   - [ROS2](#ros2)
   - [Yamcs Mission Control System](#yamcs-mission-control-system)
   - [Synthetic Data Generation](#synthetic-data-generation)
-- [Next (Ros2 Scene Interaction)](ros2_scene_interaction)
+- [Next (Ros2 Specifics)](ros2_specifics)
 - [Back to Home](Home)

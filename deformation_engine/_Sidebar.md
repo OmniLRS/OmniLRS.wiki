@@ -1,5 +1,5 @@
 ## Table of Contents
-- [Previous (Ros2 Scene Interaction)](ros2_scene_interaction)
+- [Previous (Robot Physics Models)](yamcs_specifics)
 - [Deformation Engine](#deformation-engine)
   - [Footprint](#footprint)
   - [Deform Constraint](#deform-constraint)
