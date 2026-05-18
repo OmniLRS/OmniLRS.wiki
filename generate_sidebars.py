@@ -228,13 +228,12 @@ def generate_root_sidebar(pages: list[Page]) -> str:
         else:
             lines.append(f"- [{title}]({page.slug})")
 
-        # Sub-headings (H2+)
+        # Sub-headings (H2 only, indented)
         for level, heading_text in page.headings:
-            if level < 2:
-                continue
-            indent = "  " * (level - 1)
-            anchor = heading_to_anchor(heading_text)
-            lines.append(f"{indent}- [{heading_text}]({page.slug}#{anchor})")
+            if level == 2:
+                indent = "  " * (level - 1)
+                anchor = heading_to_anchor(heading_text)
+                lines.append(f"{indent}- [{heading_text}]({page.slug}#{anchor})")
 
     return "\n".join(lines) + "\n"
 
