@@ -36,7 +36,7 @@
   - [Lunaryard](ros2_specifics#lunaryard)
   - [LargeScale](ros2_specifics#largescale)
 - [Yamcs Specifics](yamcs_specifics#yamcs-specifics)
-- [Robot Physics Models](yamcs_specifics#robot-physics-models)
+- [Robot Physics Models](robot_physics_models#robot-physics-models)
 - [Deformation Engine](deformation_engine#deformation-engine)
   - [Footprint](deformation_engine#footprint)
   - [Deform Constraint](deformation_engine#deform-constraint)

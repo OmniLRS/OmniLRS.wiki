@@ -1,5 +1,5 @@
 ## Table of Contents
-- [Previous (Robot Physics Models)](yamcs_specifics)
+- [Previous (Robot Physics Models)](robot_physics_models)
 - [Deformation Engine](#deformation-engine)
   - [Footprint](#footprint)
   - [Deform Constraint](#deform-constraint)
