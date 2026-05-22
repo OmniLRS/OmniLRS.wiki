@@ -20,6 +20,7 @@ The Robot Physics Models framework of OmniLRS provides a consistent interface to
 
 This consistent contract makes it easy to swap in another model or to unit-test any model in isolation (see the `run_*_test()` / `sweep_*()` helpers shipped in each model file).
 
+<img width="720" height="340" alt="OmniLRS-RobotPhysicsModel" src="https://github.com/user-attachments/assets/174e097f-35af-4ee9-9f67-4a53aea14b68" />
 
 ## Currently Available Models
 
@@ -69,6 +70,15 @@ Mission-specific overrides for the Chandrayaan-3 Pragyaan rover serve as a worki
 
 Additional models that are not part of the reference set can also be added, leveraging the same framework. For example, a Pragyaan-specific science-payload model returning neutron counts is implemented in `src/mission_specific/pragyaan/subsystems/neutron_spectrometer_model.py`. It returns a higher baseline count (~200) on "dry" regolith and a depressed count (~50) when the rover is flagged as `is_near_water`, both with Gaussian noise. This demonstrates how a mission can ship payload-specific physics that lives outside the shared `src/subsystems/robot_physics_models/` tree.
 
+## Subsystems Handler
+
+The interface for handling the above described models is implmeneted through `RobotSubsystemsHandler` abstract class. It implements elementary functions such as the ones for retrieving the power or thermal statuses from the physics models. See `src/subsystems/robot_subsystems_handler.py` for implementation details.
+
+Each robot's physics models may differ, therefore, a mission-specific subsystems handler should be implemented that is specifically customized for that use-case. Take a look at the implementation of `PragyaanSubsystemsHandler` for the reference implementation of a specific subsystems handler that utilizes concepts provided by `RobotSubsystemsHandler`.
+
+Take a look at the diagram showcasing the layered architecture of the subsystems handler concept and the physics models.
+
+<img width="900" height="560" alt="OmniLRS-SubsystemsHandler" src="https://github.com/user-attachments/assets/ea79c2c4-38ec-49a4-942c-dc295a92c38d" />
 
 
 ## Roadmap
