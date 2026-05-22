@@ -19,10 +19,10 @@ The class provides handlers that enable working with general concepts of Yamcs f
 * `CommandsHandler` - Handles registration and execution of commands received from Yamcs by mapping predefined commands to controller-specific callback functions (functions are implemented inside a specific rover controllers that will utilize the CommandsHandler) 
 * `ImagesHandler` - Facilitates interaction with Yamcs bucket storage for persisting images generated within the simulator
 
-Implements two mandatory functions inherited from YamcsTMTC:
-* `setup_command_callbacks(commands_conf)` - utilizes `CommandsHandler` to construct the mapping between high level Yamcs commands, and desired functionalities 
+Provides two abstract functions that should be implemented by controller classes:
+* `setup_command_callbacks(commands_conf)` - Utilizes `CommandsHandler` to construct the mapping between high level Yamcs commands, and desired functionalities 
   - _commands_conf_ are previously defined inside `.yaml` configuration file
-* `start_streaming_data()` - utilizes `IntervalsHandler` to setup and trigger update of rover's parameters in Yamcs 
+* `start_streaming_data()` - Utilizes `IntervalsHandler` to setup and trigger update of rover's parameters in Yamcs 
 
 ## Mission-specific Implementation
 
@@ -32,6 +32,7 @@ Mission-specific controller classes should utilize the handlers provided by `Yam
 
 The diagram below visually presents the implementation of high-level Yamcs framework, as well as the relationship between the Pragyaan mission-specific example. The architecture follows a layered design, where `YamcsTMTC` provides reusable abstractions, while mission-specific controller extends the framework with rover-specific logic.
 
-<img width="990" height="690" alt="Yamcs_TMTC-wiki" src="https://github.com/user-attachments/assets/d55f22b9-b411-421f-a8e5-8ac9f5899791" />
+<img width="990" height="588" alt="Yamcs_TMTC-Layered" src="https://github.com/user-attachments/assets/893d0fd5-8597-423a-81a6-96ed8e7cc8c4" />
+
 
 
