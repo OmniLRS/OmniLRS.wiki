@@ -32,7 +32,7 @@ Mission-specific controller classes should utilize the handlers provided by `Yam
 
 The diagram below visually presents the implementation of high-level Yamcs framework, as well as the relationship between the Pragyaan mission-specific example. The architecture follows a layered design, where `YamcsTMTC` provides reusable abstractions, while mission-specific controller extends the framework with rover-specific logic.
 
-<img width="990" height="588" alt="Yamcs_TMTC-Layered" src="https://github.com/user-attachments/assets/893d0fd5-8597-423a-81a6-96ed8e7cc8c4" />
+<img width="990" height="588" alt="OmniLRS-YamcsTMTC" src="https://github.com/user-attachments/assets/91e3783f-3f4e-4c26-b21b-c4472edf15d0" />
 
 
 
