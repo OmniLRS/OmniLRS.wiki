@@ -8,6 +8,7 @@
     - [Thermal Model](#thermal-model)
     - [OBC Metrics Model](#obc-metrics-model)
   - [Customizing Models](#customizing-models)
+  - [Subsystems Handler](#subsystems-handler)
   - [Roadmap](#roadmap)
 - [Next (Deformation Engine)](deformation_engine)
 - [Back to Home](Home)
