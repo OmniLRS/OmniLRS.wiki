@@ -84,7 +84,9 @@ That's it! (make sure you downloaded the assets in the [Common Installation Step
 See the [getting started](https://github.com/OmniLRS/OmniLRS/wiki/getting_started#getting-started) instructions to learn more about starting the simulation.
 
 
-## Native installation
+## Native installation (not recommended)
+These instructions are outdated and obsolete. To be replaced with Pixi-based installation
+
 [TODO: update this section with Isaac Sim 4.5]
 
 [TODO: is GDAL still needed now that DEM data is downloaded in already processed format?]
