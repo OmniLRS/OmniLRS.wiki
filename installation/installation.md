@@ -40,7 +40,7 @@ git lfs pull
 5. Download the DEMs of the lunar southpole (this can take a long time). This is optional, only needed for the large-scale environment. Note: this uses the 'sync' method so only files that differ from the cloud will be downloaded.
 When done, you can see a preview of the DEMs available in assets/Terrains/SouthPole/preview_mosaic.png
 ```bash
-sudo snap install aws-cli --classic  # to install the official aws command line interface 
+sudo snap install aws-cli --classic  # to install the official aws command line interface
 aws s3 sync s3://jaops-omnilrs-dataset/SouthPole ./assets/Terrains/SouthPole --no-sign-request
 # the above bucket is in Europe (Frankfurt). For those closer to Japan, this command will be faster:
 # aws s3 sync s3://jaops-omnilrs-dataset-jp/SouthPole ./assets/Terrains/SouthPole --no-sign-request
@@ -83,32 +83,86 @@ That's it! (make sure you downloaded the assets in the [Common Installation Step
 
 See the [getting started](https://github.com/OmniLRS/OmniLRS/wiki/getting_started#getting-started) instructions to learn more about starting the simulation.
 
+## Native installation
 
-## Native installation (not recommended)
-These instructions are outdated and obsolete. To be replaced with Pixi-based installation
+OmniLRS can also be installed natively using [Pixi](https://pixi.sh/). Pixi creates isolated environments (per mode) for OmniLRS and installs the required Python, Isaac Sim, and optional backend-specific dependencies automatically.
 
-[TODO: update this section with Isaac Sim 4.5]
+This is useful if you want to run OmniLRS without Docker, while still keeping the dependencies and the envronment reproducible.
 
-[TODO: is GDAL still needed now that DEM data is downloaded in already processed format?]
+### 1. Install Pixi
 
-The first thing that needs to be done before we proceed with the native installation is to install Isaac Sim via the "workstation install". We support two version 2023.1.1 and 4.1.0. Though we'd recommend sticking to **2023.1.1** as there are some issues with renderings in 4.1.0.
-
-> [!TIP]
-> If you're unsure on how to install Isaac Sim, look-up the following: [How to install Isaac Sim.](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_workstation.html)
-
-Next here are the commands to install the dependencies and download the assets (we recommend that you run them one by one to adapt to any unforeseen issue in your system):
+If Pixi is not installed yet, install it with:
 
 ```bash
-# Install GDAL
-sudo apt install python3 python3-dev python3-pip
-sudo apt-get install gdal-bin
-sudo apt-get install libgdal-dev
-version=$(gdal-config --version)
+curl -fsSL https://pixi.sh/install.sh | sh
+```
 
-# Install Python packages for Isaac Sim  # note replace with your isaacsim version!
-~/.local/share/ov/pkg/isaac_sim-2023.1.1/python.sh -m pip install opencv-python omegaconf hydra-core skyfield gdal==$version zfpy numba
-python3 -m pip install --upgrade pip
-python3 -m pip instal gdal==$version black
+Then restart your terminal, or source your shell configuration file.
+
+It is also recommended (optional) to enable the autocomplete!  
+Add the following to the end of `~/.bashrc`:
+
+```bash
+eval "$(pixi completion --shell bash)"
+```
+Note: For the other shell config files refer [here](https://pixi.prefix.dev/latest/installation/#autocompletion).
+
+### 2. Install the OmniLRS environment
+
+From the root of the OmniLRS repository, run:
+
+```bash
+pixi install
+```
+
+This installs the default OmniLRS environment, which includes the common dependencies and Isaac Sim 5.
+
+### 3. Run OmniLRS
+
+The default environment can be used to launch Isaac Sim directly:
+
+```bash
+pixi run isaacsim
+```
+
+OmniLRS also provides additional Pixi environments for supported backends:
+
+```bash
+pixi run ros2
+pixi run yamcs
+```
+
+You can also pass simulation parameters through Pixi commands. For example, to launch a specific environment:
+
+```bash
+pixi run ros2 environment=lunaryard_20m
+```
+The same arguments can be passed to other OmniLRS commands as needed.
+
+The environments are organized as follows:
+
+* `default`: common OmniLRS dependencies + Isaac Sim
+* `yamcs`: default environment + Yamcs client support
+* `ros2`: default environment + ROS 2 activation support
+
+### 4. Yamcs temporary image folders
+
+If Yamcs was previously run through Docker, Docker may create or modify the temporary image folders under `/tmp` with permissions that prevent the native Pixi environment from writing to them.
+
+If you see permission errors when running Yamcs with Pixi, run:
+
+```bash
+pixi run fix-tmp
+```
+
+This removes and recreates the temporary Yamcs image folders with the correct permissions for the current user.
+
+### 5. Optional: deduplicate Pixi environments
+
+Since the different environments share many dependencies, they may use extra disk space. To hardlink duplicate files between Pixi environments, run:
+
+```bash
+pixi run dedup-envs
 ```
 
 Once this is done you should be off to the races!
