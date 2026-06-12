@@ -40,9 +40,6 @@ This default is equivalent to `/isaac-sim/python.sh run.py environment=lunalab` 
 > [!TIP]
 > Once the simulation is fully loaded and the Isaac Sim asset tree is populated, select the 'Robots' and press 'F' on your keyboard: this will center the scene on the robot
 
-> [!TIP]
-> To learn more about how to run different scenes and different rovers please refer to the [Wiki Configuration Page](https://github.com/OmniLRS/OmniLRS/wiki/Configuration)!
-
 4. You can send commands via ROS to have the rover move in the environment. For example, it's convenient to use the ROS2 keyboard teleop package. One way to do that is to open a new terminal, and exec into the already running docker container:
 ```bash
 # <in a new terminal>
@@ -58,27 +55,20 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 
 Deformable lunalab:
 ```bash
-/isaac-sim/python.sh run.py environment=lunalab_deformable
+/isaac-sim/python.sh run.py mode=ros2 environment=lunalab_deformable
 ```
 
 Deformable lunaryard:
 ```bash
-/isaac-sim/python.sh run.py environment=lunaryard_20m_deformable
+/isaac-sim/python.sh run.py mode=ros2 environment=lunaryard_20m_deformable
 ```
 
 Larger lunaryard:
 ```bash
-/isaac-sim/python.sh run.py environment=lunaryard_40m
+/isaac-sim/python.sh run.py mode=ros2 environment=lunaryard_40m
 ```
 
 ## Helpful Hints for Running with the Native Installation
 
-> [!IMPORTANT]
-> We strongly recommend using docker (see above steps). 
-> If you are using the native installation,
-please follow the ROS2 installation process in particular [this part](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_ros.html)
-> Make sure Nucleus is running.
-> Make sure ROS2 is sourced **before running the simulation**.
-
-
-To run Isaac Sim use the same commands as above but replace the `/isaac-sim/python.sh` used in docker with `~/.local/share/ov/pkg/isaac_sim-2023.1.1/python.sh`
+To run OmniLRS, use the same commands as above but replace the `/isaac-sim/python.sh run.py mode=[name of the mode]` used in docker with `pixi run [name of the mode]`.
+All Hydra configuration arguments stay the same and can be passed in the same way, for example `pixi run ros2 environment=lunaryard_40m`.
