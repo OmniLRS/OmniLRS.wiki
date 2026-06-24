@@ -64,8 +64,18 @@ It should contain the following:
 │       └── rocks
 ```
 
+6. (For Contributors) Install the pre-commit hook. OmniLRS uses [Ruff](https://docs.astral.sh/ruff/) for linting and formatting, enforced in CI on every pull request. Installing the hook runs the same checks automatically on each `git commit`, so your changes are formatted and linted before they ever reach CI.
+```bash
+pip install pre-commit
+pre-commit install
+```
+The hook auto-formats and auto-fixes staged Python files on commit. If it modifies a file, the commit is aborted so you can review and re-stage the changes. To run it manually across the whole repo at any time:
+```bash
+pre-commit run --all-files
+```
+
 Next, follow the [docker installation](#docker-install) or the [native installation](#native-installation) steps.
-Note: both instalations can co-exists on the same machine.
+Note: both installations can co-exist on the same machine.
 
 
 
