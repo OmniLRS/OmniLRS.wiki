@@ -59,6 +59,7 @@
 - [CI With Artefacts](ci_with_artefacts#ci-with-artefacts)
   - [Overview](ci_with_artefacts#overview)
   - [Workflow](ci_with_artefacts#workflow)
+  - [Roadmap](ci_with_artefacts#roadmap)
   - [Gotchas](ci_with_artefacts#gotchas)
 - [Contribute](contribute)
   - [Targeted Features](contribute#targeted-features)
