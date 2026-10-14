@@ -1,5 +1,5 @@
 ## Table of Contents
-- [Previous (Physics)](physics)
+- [Previous (Ci With Artefacts)](ci_with_artefacts)
 - [Contribute](#contribute)
   - [Targeted Features](#targeted-features)
   - [Contacts](#contacts)
