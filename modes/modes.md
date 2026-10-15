@@ -122,7 +122,7 @@ camera_settings:
 ```
 
 ## Zenoh
-This modes launches the simulation in Zenoh mode. It exposes the simulation and the robots through [Eclipse Zenoh](https://zenoh.io/) pub/sub keys instead of ROS2 topics or Yamcs telecommand/telemetry requests. This allows ROS2 (or any middleware) to be installed, and lets any Zenoh-speaking client, on the same machine or over the network, control the robot and read back telemetry.
+This modes launches the simulation in Zenoh mode. It exposes the simulation and the robots through [Eclipse Zenoh](https://zenoh.io/) pub/sub keys instead of ROS2 topics or Yamcs telecommand/telemetry requests. This removes the need for ROS2 (or any middleware) to be installed, and lets any Zenoh-speaking client, on the same machine or over the network, control the robot and read back telemetry.
 
 In this mode:
 - Camera frames, IMU readings, and joint/force telememtry are streamed out for each robot via Zenoh publishers.
