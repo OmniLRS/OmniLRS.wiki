@@ -30,6 +30,7 @@
   - [ROS2](modes#ros2)
   - [Yamcs Mission Control System](modes#yamcs-mission-control-system)
   - [Synthetic Data Generation](modes#synthetic-data-generation)
+  - [Zenoh](modes#zenoh)
 - [ROS 2 Specifics: Scene Interaction Topics](ros2_specifics#ros-2-specifics-scene-interaction-topics)
   - [Common](ros2_specifics#common)
   - [Lunalab](ros2_specifics#lunalab)
