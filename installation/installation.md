@@ -10,11 +10,11 @@ Hardware requirement:
 - 10+ GB of free space
 
 Operating System:
-- Linux distros similar to Ubuntu 22.04 or 24.04.
+- Linux distros similar to 24.04.
 - Windows is not supported.
 
 
-## Common Installation Steps
+## Pre-requisite Installation Steps
 
 1. Clone (or fork) the OmniLRS repository
 ```bash
@@ -74,31 +74,11 @@ The hook auto-formats and auto-fixes staged Python files on commit. If it modifi
 pre-commit run --all-files
 ```
 
-Next, follow the [docker installation](#docker-install) or the [native installation](#native-installation) steps.
-Note: both installations can co-exist on the same machine.
+Next, follow the Isaac Sim and OmniLRS installation steps below.
 
+## Isaac Sim and OmniLRS installation
 
-
-## Docker Installation
-
-Prerequisite: please follow the procedure [here](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_container.html) to install all the components required for the Isaac Sim container installation.
-
-Once you're all set, build the OmniLRS docker image:
-```bash
-./omnilrs.docker/build_docker.sh
-```
-> [!TIP]
-> If you see the warning `DEPRECATED: The legacy builder is deprecated and will be removed in a future release` then you can install buildx with `sudo apt install docker-buildx`
-
-That's it! (make sure you downloaded the assets in the [Common Installation Steps](#common-installation-steps) above)
-
-See the [getting started](https://github.com/OmniLRS/OmniLRS/wiki/getting_started#getting-started) instructions to learn more about starting the simulation.
-
-
-
-## Native installation
-
-OmniLRS can also be installed natively using [Pixi](https://pixi.sh/). Pixi creates isolated environments for OmniLRS (one for each simulation `mode`) and installs the required Python, Isaac Sim, and optional backend-specific dependencies automatically (e.g ROS2).
+OmniLRS is installed natively using [Pixi](https://pixi.sh/). Pixi creates isolated environments for OmniLRS (one for each simulation `mode`) and installs the required Python, Isaac Sim, and optional backend-specific dependencies automatically (e.g ROS2).
 
 This is useful to run OmniLRS without Docker, while still keeping the dependencies and the envronment reproducible.
 
@@ -128,11 +108,11 @@ From the root of the OmniLRS repository, run:
 pixi install
 ```
 
-This installs the default OmniLRS environment, which includes the common dependencies and Isaac Sim 5.
+This installs the default OmniLRS environment, which includes the common dependencies and Isaac Sim.
 
 ### 3. Run OmniLRS
 
-That default environment can be used to launch Isaac Sim directly:
+That default environment can be used to launch the standard Isaac Sim directly:
 
 ```bash
 pixi run isaacsim
@@ -153,18 +133,6 @@ pixi run ros2 environment=lunaryard_20m
 ```
 All the hydra configuration arguments documented in the [OmniLRS Wiki](https://github.com/OmniLRS/OmniLRS/wiki/getting_started#more-examples) (and subsequent pages) can also be passed through the Pixi CLI in this way. 
 
-
-### 4. Yamcs temporary image folders
-
-If Yamcs was previously run through Docker, Docker may create or modify the temporary image folders under `/tmp` with permissions that prevent the native Pixi environment from writing to them.
-
-If you see permission errors when running Yamcs with Pixi, run:
-
-```bash
-pixi run fix-tmp
-```
-
-This removes and recreates the temporary Yamcs image folders with the correct permissions for the current user.
 
 ### 5. Optional: deduplicate Pixi environments
 
