@@ -6,7 +6,7 @@ We go through the different environments as well as the settings that can be use
 The default environments that can be generated are:
 - The [Lunalab](#lunalab), a digital twin of the lunalab at the University of Luxembourg.
 - The [lunaryard](#lunaryard), a small procedural environment meant for basic testing.
-- The [large_scale](#largescale), a large scale semi-procedural environment meant for full-fledged tests.
+- The [largescale](#largescale), a large scale semi-procedural environment meant for full-fledged tests.
 
 Upcoming environments:
 - The `rover_scape` from NASA Ames, at the NASA ARC, CA, USA.
@@ -49,7 +49,7 @@ static_assets_settings:
       usd_path: USD_Assets/common/lander/Vikram/Vikram.usd
       pose:
         position: [25.7, 10.6, 0.2]
-        orientation: [0.5, 0.5 , 0.5, 0.5]   # w/x/y/z
+        orientation: [0.5, 0.5 , 0.5, 0.5]   # x/y/z/w
       collision: True
 
     - asset_name: background_landscape
@@ -83,9 +83,7 @@ Each entry in `camera_definitions` supports:
 - `ros2` (optional):
   - `topic`: `(str)` ROS2 image topic.
   - `frame_id`: `(str)` ROS2 frame id.
-- `type`: `(str)` output type (for example `Rgb`, `Depth`, `SemanticSegmentation`, `InstanceSegmentation`, `Normals`).
 - `resolution`: `(list(int,int))` image resolution as `[width, height]`.
-- `stream_frequency`: `(float)` streaming period in seconds.
 
 Example:
 ```yaml
@@ -107,11 +105,9 @@ monitoring_cameras_settings:
       ros2: # these settings are only relevant if the mode is set to ROS2 (@cfg/config.yaml)
         topic: "/monitoring/monitoring_camera"
         frame_id: "monitoring_camera_id"
-      type: "Rgb" # make sure to have correct naming - eg. Rgb ; Depth ; SemanticSegmentation ; InstanceSegmentation ; Normals
       resolution: [320, 240]
-      stream_frequency: 2.0 # s
 ```
-> The monitoring_camera_settings are only implemented for mode `Yamcs`. @TODO (contributions welcome) for mode `ROS2`! 
+> The monitoring_cameras_settings are only implemented for mode `Yamcs`. @TODO (contributions welcome) for mode `ROS2`! 
 
 
 
@@ -128,16 +124,18 @@ This environment is compatible with deformable terrains!
 ![Sample image lunalab](media/env_img/lunalab.png)
 
 
-Environment arguments:
-- `projector_position`: `(float3)`, The position of the projector in the scene. To replicate similar scenarios to that of the lab, we'd recommend using the following settings: \[0.5\<X\<6.0, 0.0, 0.2\<Z\<2.0\]
-- `projector_orientation`: `(float4)`, The pose of the projector in the scene as a quaternion. Convention: (w,x,y,z).
-- `projector_on`: `(bool)`, If the projector should be turned on when the scene is loaded. True means the projector will be on.
-- `ceiling_lights_on`: `(bool)`, If the ceiling lights should be turned on when the scene is loaded. True means the ceiling lights will be on.
+Environment arguments (under `lunalab_settings`). When the scene loads, OmniLRS applies them. If you do not set a key, the Lunalab USD keeps its state.
+- `projector_position`: `(float3)`, The position of the projector in the scene. Set it together with `projector_orientation`. For conditions similar to the lab, use \[0.5\<X\<6.0, 0.0, 0.2\<Z\<2.0\].
+- `projector_orientation`: `(float4)`, The orientation of the projector as a quaternion. Convention: (x,y,z,w).
+- `projector_on`: `(bool)`, True turns the projector on. False turns it off.
+- `ceiling_lights_on`: `(bool)`, True turns the ceiling lights on. False turns them off.
+
+To change the projector and the ceiling lights during the simulation, use the [ROS 2 topics](ros2_specifics#lunalab).
 
 
-The lunaryard can be further customized by using one of the following objects:
+The lunalab can be further customized by using one of the following objects:
 - [Rock Generator](#extras-rocks), an object that can spawn rocks on the generated terrain.
-- [Terrain Generator](#extras-terrain), an object that is used to define how procedurally generated terrain look. It also allows to set the terrain deformation parameters as well as loading DEM.
+- Terrain Generator (`terrain_manager`), an object that is used to define how procedurally generated terrain look. It also allows to set the terrain deformation parameters as well as loading DEM.
 
 > A complete example of a lunalab environment configuration can be found in: `cfg/environment/lunalab.yaml`
 
@@ -153,7 +151,7 @@ Environment arguments:
 - `lab_length`: `(float)`, The length of the lab in meters. While there is no enforced limits we would recommend staying below 100 meters.
 - `lab_width`: `(float)`, The width of the lab in meters. While there is no enforced limits we would recommend staying below 100 meters.
 - `resolution`: `(float)`, The size of the pixels used to generate the map from which the terrain is derived. Also known as meters-per-pixel (mpp).
-- `terrain_id`: `(int)`, The id of the terrain. More on that in [Terrain Generator](#extras-terrain).
+- `terrain_id`: `(int)`, The id of the terrain.
 - `coordinates`: `(Coordinates)`, The [coordinates](#coordinates) of the terrain. This is used by the [stellar engine](#stellar-engine) to compute accurate Sun and Earth positions. 
 - `earth_elevation`: `(float)`, The elevation of the Earth in degrees. Overwritten if the [stellar engine](#stellar-engine) is enabled.
 - `earth_azimuth`: `(float)`, The azimuth of the Earth in degrees. Overwritten if the [stellar engine](#stellar-engine) is enabled.
@@ -161,16 +159,16 @@ Environment arguments:
 
 The lunaryard can be further customized by using one of the following objects:
 - [Sun](#sun), an object allowing to tune the Sun settings.
-- [Stellar Engine](#extra-sun), an object allowing to move the Earth and Sun based on the current time and coordinates on the Moon.
+- [Stellar Engine](#stellar-engine), an object allowing to move the Earth and Sun based on the current time and coordinates on the Moon.
 - [Rock Generator](#extras-rocks), an object that can spawn rocks on the generated terrain.
-- [Terrain Generator](#extras-terrain), an object that is used to define how procedurally generated terrain look. It also allows to set the terrain deformation parameters as well as loading DEM.
+- Terrain Generator (`terrain_manager`), an object that is used to define how procedurally generated terrain look. It also allows to set the terrain deformation parameters as well as loading DEM.
 
-> A complete example of a lunaryard environment configuration can be found in: `cfg/environment/lunayard_20m.yaml`
+> A complete example of a lunaryard environment configuration can be found in: `cfg/environment/lunaryard_20m.yaml`
 
 
 ## LargeScale
 
-The `large_scale` environment is meant to fully test navigation and mapping algorithms. It offers the ability to perform
+The `largescale` environment is meant to fully test navigation and mapping algorithms. It offers the ability to perform
 very long traverses (20km+) while maintaining a locally very high resolution terrain mesh. This environment is a lot
 more resource intensive than the others, be it on the CPU, RAM, GPU, and VRAM.
 
@@ -209,7 +207,7 @@ Environment arguments:
 
 - `hr_dem_resolution`: `(float)`, The resolution in meters per pixel of the procedurally generated high resolution map.
 - `hr_dem_generate_craters`: `(bool)` Whether craters should be added onto the high resolution map. If no craters are generated, the high resolution map is then just a bicubic interpolation of the original DEM. If true generates craters.
-- `hr_dem_interpolation_padding`: `(int)` The amount of padding used when interpolating the original DEM, we recommend setting this to 2, as it's the amount required to perform bicubic interpolation without artefacts.
+- `hrdem_interpolator_padding`: `(int)` The amount of padding used when interpolating the original DEM, we recommend setting this to 2, as it's the amount required to perform bicubic interpolation without artefacts.
 
 - `lr_dem_folder_path`: `(str)`, Path to the folder containing the low-resolution DEM.
 - `lr_dem_name`: `(str)`, Name of the low-resolution DEM file.
@@ -235,7 +233,7 @@ Environment arguments:
 - `rock_gen_cfgs`: `(list)`, List of configurations for rock generation, each configuration specifying parameters for rock size, density, and placement.
 
 > Notes & considerations:
-> - All seeds can be individually overridden, but if not provided, the global seed is used by default.
+> - All seeds can be individually overridden. If you do not set a seed, OmniLRS calculates it from the global seed.
 > - Queue sizes for the terrain generation process affect memory usage and parallelism performance.
 > - The geometry clip map parameters allow fine-tuning of how terrain is generated, interpolated, and shaded. Increasing the number of texels and reducing the resolution can have adverse effects on the update time of the terrain's visual mesh.
 > - In Isaac Sim, colliders cannot be generated asynchronously from the main simulation thread. Hence, they are only generated when necessary. If your robot is using a "PhysX based lidar", it will not see the terrain as the robot comes close to the edge of a collider. Use an "RTX-based lidar" instead.
@@ -243,9 +241,9 @@ Environment arguments:
 
 The large scale environments can be further customized by using one of the following objects:
 - [Sun](#sun), an object allowing to tune the Sun settings.
-- [Stellar Engine](#extra-sun), an object allowing to move the Earth and Sun based on the current time and coordinates on the Moon.
+- [Stellar Engine](#stellar-engine), an object allowing to move the Earth and Sun based on the current time and coordinates on the Moon.
 
-> A complete example of a large_scale environment configuration can be found in: `cfg/environment/largescale.yaml`
+> A complete example of a largescale environment configuration can be found in: `cfg/environment/largescale.yaml`
 
 
 ## Extras: Light Sources
@@ -323,10 +321,9 @@ The Stellar uses both the [Date](#date) and the [Coordinates](#coordinates) to e
 <span style="color: red;">**Known limitations**:</span> We use [skyfield] to compute the position of the Earth and Sun. This python library does not support well multi-segment ephemeris. Hence we recommend to use the ones provided with the sim.
 
 Parameters:
-- `start_date`: `(Date)`, a date as defined in [Date](#date-configuration).
+- `start_date`: `(Date)`, a date as defined in [Date](#date).
 - `time_scale`: `(float)`, a time multiplier that allows to make time pass faster of slower.
 - `update_interval`: `(float)`, the amount of scaled time that must pass for the position of the stellar bodies to be updated.
-- `distance_scale`: `(float)`, the scaling factor to be applied to the distance between the center of the scene and the earth. A value below 1 will lead to the distance being reduced.
 - `ephemeris_path`: `(str)`, the path to the ephemeris data.
 - `ephemeris`: `(str)`, the name of the ephemeris.
 - `moon_pa`: `(str)`, the name of the "spice binary lunar pck".
@@ -345,7 +342,6 @@ stellar_engine_settings:
     minute: 50
   time_scale: 1
   update_interval: 600
-  distance_scale: 0.001
   ephemeris_path: assets/Ephemeris
   ephemeris: de421.bsp
   moon_pa: moon_pa_de421_1900-2050.bpc
@@ -361,7 +357,7 @@ In this section we provide some details regarding the distribution of rocks in t
 To generate rocks we need 3 different objects:
 - A [request](#request): the base block. It assigns a type of parameter to be randomized according to a given distribution. 
 - A [group of requests](#request-group): several requests grouped together. 
-- A [rock generation configuration](#rock-generation) that makes use of requests in a structured way.
+- A [rock generation configuration](#rock-generation-configuration) that makes use of requests in a structured way.
 
 
 ### Request
@@ -370,10 +366,8 @@ A request allows to set a given parameter of the rocks to be randomized. As of n
 Parameters:
 - `attribute`: `(str)`, The name of the attribute to be randomized. Can be `Scale`, `Orientation`, or `Position`.
 - `axes`: `(list)`, The axis of the selected attribute to be randomized. A list containing `x`, `y`, `z`, `w`. Note that the orientation is always defined as a quaternion. Aggregating multiple dimmensions i.e. writing `xyz` means that the values for `x` `y` and `z` will be the same.
-- `num`: `(int)`, The number of points to be generated. If there is a PointProcess, or a ClusterPointProcess inside the same [request group](#request-group) this parameter should not be set. If there is none, it should be similar for all requests within the same [request group](#request-group).
-- `inherit_parents`: `(bool)`, If the distribution has a parent distribution. This is only applicable to the "ClusterPointProcesses" kind of distribution.
-- `layer`: `str`, the layer object to sample on. More info is given [here](#request-layers).
-- `sampler`: `str`, the sampler object to sample from. More info is given [here](#request-samplers)
+- `layer`: `(dict)`, the layer object to sample on. The key `name` selects the layer type.
+- `sampler`: `(dict)`, the sampler object to sample from. The key `name` selects the sampler type.
 
 Examples:
 
@@ -382,12 +376,10 @@ Single request, that scales the x y an z dimensions similarly. The values range 
 req_scale:
   attribute: Scale
   axes: ["xyz"]
-  num: 1000
-  inherit_parents: False
   layer:
     name: Line
-      xmin: 0.01
-      xmax: 0.05
+    xmin: 0.01
+    xmax: 0.05
   sampler:
     name: Uniform
     randomization_space: 1
@@ -419,10 +411,10 @@ A request group defines a bundle of requests to execute, the type of assets to b
 
 Parameters:
 - `seed`: `(int)`, the seed to be used.
-- `collections`: `(str)`, the name of the folder in which the rocks are saved.
+- `collections`: `(list(str))`, the names of the folders in which the rocks are saved.
 - `use_point_instancer`: `(bool)`, if the assets should be generated with an instancer or not. <span style="color: red;">**Limitations of instancers in Isaac Sim**:</span> they do not work well with semantic information. Hence, if you want to collect semantic data, do not use them!
 - `parent`: `(str)`, to be set if another [request group](#request-group) if the parent of this one. Set to the name of that other [request group](#request-group).
-- `requests`: `list[request]`, the list of requests to be executed.
+- `requests`: `(dict)`, the requests, by name.
 
 Example:
 
@@ -495,7 +487,7 @@ This aggregates multiple requests groups.
 
 Parameters:
 - `instancers_path`: `(str)`, The path where the instancers will be generated.
-- `rocks_settings`: `(list(request_group))`, A list of request groups.
+- `rocks_settings`: `(dict)`, the request groups, by name.
 
 Example:
 ```yaml

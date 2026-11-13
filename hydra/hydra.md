@@ -6,10 +6,15 @@ Hydra allows combining multiple YAML files into a single configuration, changing
 Our default configuration is:
 ```yaml
 defaults:
+  - _self_
   - environment: lunalab
   - rendering: ray_tracing
   - mode: ROS2
+  - optional dataset: null
   - physics: default_physics
+  - optional robot: null
+  - optional controller: null
+  - optional static_assets: null
 
 hydra:
   output_subdir: null
@@ -19,7 +24,7 @@ hydra:
 
 This means that running:
 ```bash
-python.sh run.py
+pixi run -e ros2 python run.py robot=ex1
 ```
 
 Will result in running the simulation using the following configs:
@@ -27,23 +32,26 @@ Will result in running the simulation using the following configs:
 - cfg/rendering/ray_tracing.yaml
 - cfg/mode/ROS2.yaml
 - cfg/physics/default_physics.yaml
+- cfg/robot/ex1.yaml
+
+The ROS2, Yamcs and Zenoh modes must have a robot (`robot=<name>`). There is no default robot.
 
 ## Examples
 To use a different mode, one could run:
 ```bash
-python.sh run.py mode=SDG
+pixi run python run.py mode=SDG
 ```
 This will load the `cfg/mode/SDG.yaml` file instead of the ROS2 one.
 The same logic applies to the rest of the configs. 
 
 To override a single parameter one could run:
 ```bash
-python.sh run.py mode=ROS2 mode.ROS_DOMAIN_ID=1
+pixi run -e ros2 python run.py robot=ex1 rendering.renderer.headless=True
 ```
-This will only change the ROS_DOMAIN_ID value in the ROS2 configuration
+This only changes the `headless` value in the rendering configuration.
 
 ```bash
-python.sh run.py environment=lunaryard_20m environment.stellar_engine_settings.start_date.year=2023
+pixi run -e ros2 python run.py robot=ex1 environment=lunaryard_20m environment.stellar_engine_settings.start_date.year=2023
 ```
 This will change the year of the starting date of the stellar engine.
 

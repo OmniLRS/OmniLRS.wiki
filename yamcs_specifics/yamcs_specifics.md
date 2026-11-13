@@ -20,9 +20,8 @@ The class provides handlers that enable working with general concepts of Yamcs f
 * `ImagesHandler` - Facilitates interaction with Yamcs bucket storage for persisting images generated within the simulator
 
 Provides two abstract functions that should be implemented by controller classes:
-* `setup_command_callbacks(commands_conf)` - Utilizes `CommandsHandler` to construct the mapping between high level Yamcs commands, and desired functionalities 
-  - _commands_conf_ are previously defined inside `.yaml` configuration file
-* `start_streaming_data()` - Utilizes `IntervalsHandler` to setup and trigger update of rover's parameters in Yamcs 
+* `command_handlers()` - Gives the commands of the controller: the key of each command in the `.yaml` configuration file, with its handler and the names of its arguments. `setup_command_callbacks(commands_conf)` uses `CommandsHandler` to register them.
+* `start_transmitting_data()` - Utilizes `IntervalsHandler` to setup and trigger update of rover's parameters in Yamcs 
 
 ## Mission-specific Implementation
 

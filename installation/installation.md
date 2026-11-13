@@ -7,7 +7,7 @@ Hardware requirement:
   - RTX Series 2000 or above
 - A recent 12+ threads CPU
 - 32GB of RAM. (for some scenes 16GB is enough)
-- 10+ GB of free space
+- 40+ GB of free space
 
 Operating System:
 - Linux distros similar to 24.04.
@@ -80,7 +80,7 @@ Next, follow the Isaac Sim and OmniLRS installation steps below.
 
 OmniLRS is installed natively using [Pixi](https://pixi.sh/). Pixi creates isolated environments for OmniLRS (one for each simulation `mode`) and installs the required Python, Isaac Sim, and optional backend-specific dependencies automatically (e.g ROS2).
 
-This is useful to run OmniLRS without Docker, while still keeping the dependencies and the envronment reproducible.
+OmniLRS uses Pixi as its only installation method, and Docker only for CI.
 
 ### 1. Install Pixi
 
@@ -110,7 +110,7 @@ pixi install
 
 This installs the default OmniLRS environment, which includes the common dependencies and Isaac Sim.
 
-### 3. Run OmniLRS
+### 3. Run Isaac Sim
 
 That default environment can be used to launch the standard Isaac Sim directly:
 
@@ -118,18 +118,19 @@ That default environment can be used to launch the standard Isaac Sim directly:
 pixi run isaacsim
 ```
 
-For other Pixi tasks (corresponds to OmniLRS `modes`), Pixi automatically resolves dependencies and creates separate, isolated instalations.
-For instance, you can run OmniLRS in `mode=ros2` or `mode=yamcs` with these two Pixi commands:
+For other Pixi tasks (corresponds to OmniLRS `modes`), Pixi automatically resolves dependencies and creates separate, isolated installations.
+For instance, these two Pixi commands start OmniLRS in `mode=ROS2` and `mode=Yamcs`:
 
 ```bash
-pixi run ros2
-pixi run yamcs
+pixi run -e ros2 ros2 robot=ex1
+pixi run -e yamcs yamcs
 ```
+Use `-e` to select the Pixi environment of the task. The ROS2 mode must have a robot (`robot=<name>`, a file in `cfg/robot`). The `yamcs` task sets the robot. Start the Yamcs server before this task.
 
 You can also pass simulation parameters through Pixi commands. For example, to specifiy a specific OmniLRS environment configuration:
 
 ```bash
-pixi run ros2 environment=lunaryard_20m
+pixi run -e ros2 ros2 robot=ex1 environment=lunaryard_20m
 ```
 All the hydra configuration arguments documented in the [OmniLRS Wiki](https://github.com/OmniLRS/OmniLRS/wiki/getting_started#more-examples) (and subsequent pages) can also be passed through the Pixi CLI in this way. 
 
@@ -143,4 +144,4 @@ pixi run dedup-envs
 ```
 
 Once this is done you should be off to the races!
-See [getting started](https://github.com/OmniLRS/OmniLRS/wiki/GettingStarted) to learn more about simulating your first lunar rover scene!
+See [getting started](https://github.com/OmniLRS/OmniLRS/wiki/getting_started) to learn more about simulating your first lunar rover scene!

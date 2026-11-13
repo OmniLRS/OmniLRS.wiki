@@ -66,14 +66,14 @@ If your wheel has no grousers, the wheel trace is usually uniform.\
 If the sand is cohesive, the trace tends to resemble a trapezoidal shape.
 
 ```yaml
-force_distribution: 
+depth_distribution: 
     distribution: uniform
 ---
-force_distribution: 
+depth_distribution: 
     distribution: sinusoidal
     wave_frequency: 2.0
 ---
-force_distribution: 
+depth_distribution: 
     distribution: trapezoidal
     wave_frequency: 2.0
 ```

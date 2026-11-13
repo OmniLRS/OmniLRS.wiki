@@ -11,11 +11,11 @@ Let's start by what they are. RTXRealTime is has it's name imply, a high FPS ren
 
 Arguments:
 - `samples_per_pixel_per_frame`: (`int`), RTXInteractive only.
-- `max_bounces`: (`int`), RTXInteractive only.
-- `max_specular_transmission_bounces`: (`int`), RTXInteractive only.
-- `max_volume_bounces`: (`int`), RTXInteractive only.
-- `subdiv_refinement_level`: (`int`), RTXInteractive only.
-- `renderer`: (`str`), The type of renderer. `PathTracing` for RTXInteractive, `RayTracedLighting` for RTXRealTime.
+- `max_bounces`: (`int`), RTXInteractive and RTXRealTime.
+- `max_specular_transmission_bounces`: (`int`), RTXInteractive and RTXRealTime.
+- `max_volume_bounces`: (`int`), RTXInteractive and RTXRealTime.
+- `subdiv_refinement_level`: (`int`), all renderers.
+- `renderer`: (`str`), The type of renderer. `PathTracing` for RTXInteractive, `RealTimePathTracing` for RTXRealTime.
 - `headless`: (`bool`), Whether the simulation should be ran headless or not.
 
 Example:
@@ -31,7 +31,7 @@ renderer:
 ```
 ```yaml
 renderer:
-  renderer: "RayTracedLighting"
+  renderer: "RealTimePathTracing"
   headless: False
   samples_per_pixel_per_frame: 32
   max_bounces: 6
@@ -46,7 +46,7 @@ Should you want to make Michael Bay proud, you may be interested in adding lens 
 
 Arguments:
 - `enable`: (bool), Set to true to enable the lens flare effect.
-- `scale`: (float), The scale of the flare. 0 disables it.
+- `scale`: (float), The scale of the flare. It must be more than 0.
 - `blades`: (int), Number of blade used when simulating the flares.
 - `aperture_rotation`: (float), Rotation of the lens' aperture.
 - `sensor_diagonal`: (float), Size of the diagonal of the sensor used to simulate the flares.

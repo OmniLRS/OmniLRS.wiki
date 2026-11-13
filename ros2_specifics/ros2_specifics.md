@@ -20,12 +20,11 @@ Rendering topics:
 
 Robot topics:
 - `/OmniLRS/Robots/Spawn`: `(geometry_msgs/PoseStamped)`, A repurposed message to spawn a given robot at a given position. The `frame_id` field should be used like so: `robot_name:usd_path`. Where the robot_name is the name to be given to the robot in the simulation, and usd_path is the path to the usd file on the disk. The `position` and `orientation` field are used to set where the robot should be spawned in the global simulation frame.
-- `/OmniLRS/Robots/Teleport`: `(geometry_msgs/PoseStamped)`, A repurposed message to teleport a given robot at a given position. The `frame_id` field should contain the name of the robot to be teleported. The `position` and `orientation` field are used to set where the robot should be teleported in the global simulation frame.
-- `/OmniLRS/Robots/Reset`: `(std_msgs/String)`, Resets the robot whose name is in the string. A reset puts the robot back where it was when it was first spawned.
-- `/OmniLRS/Robots/ResetAll`: `(std_msgs/Empty)`, Resets all the robots in the scene. A reset puts the robot back to where it was when it was first spawned.
+- `/OmniLRS/Robots/Teleport`: `(geometry_msgs/PoseStamped)`, A repurposed message to teleport a given robot at a given position. OmniLRS does not use the `frame_id` field. It teleports its robot. The `position` and `orientation` field are used to set where the robot should be teleported in the global simulation frame.
+- `/OmniLRS/Robots/Reset`: `(std_msgs/String)`, Resets the robot. OmniLRS does not use the content of the string. A reset puts the robot back where it was when it was first spawned.
 
 > [!NOTE]
-> Large scale environments do not support multiple robots.
+> In all environments, OmniLRS controls only one robot: the last robot that it spawned.
 
 ## Lunalab 
 Topics offered by the lunalab in addition to the ones in [common](#common).
@@ -35,7 +34,7 @@ Topics offered by the lunalab in addition to the ones in [common](#common).
 - `/OmniLRS/Projector/Pose`: `(geometry_msgs/Pose)`, Sets the pose of the projector. We'd recommend to stay between the following boundaries: `[0.5<x<6.0,y=0,0.25<z<2.0]`
 - `/OmniLRS/CeilingLights/TurnOn`: `(std_msgs/Bool)`, Turns on or off the ceiling lights. True turns the ceiling lights on.
 - `/OmniLRS/CeilingLights/Intensity`: `(std_msgs/Float32)`, Intensity of the ceiling lights. Arbitrary units.
-- `/OmniLRS/OmniLRS/Curtains/Extend`: `(std_msgs/Bool)`, Extends the curtains in the lab. True extends the curtains, false folds them.
+- `/OmniLRS/Curtains/Extend`: `(std_msgs/Bool)`, Extends the curtains in the lab. True extends the curtains, false folds them.
 - `/OmniLRS/Terrain/Switch`: `(std_msgs/Int32)`, Changes the terrain. If the value is positive the terrain will be taken out of the folder given to the terrain_manager. If the value is negative, a random procedural terrain is generated. If the value is positive, and exceeds the number of terrains available this will result in an error.
 - `/OmniLRS/Terrain/EnableRocks`: `(std_msgs/Bool)`, Displays rocks in the scene. Set to true to display.
 - `/OmniLRS/Terrain/RandomizeRocks`: `(std_msgs/Int32)`, Randomizes rocks. The value tells the samplers how many rocks should be generated. If you are using point-processes, the value will be discarded, and the samplers will rely on the densities that were given to them.
@@ -71,10 +70,8 @@ ros2 topic pub --once /OmniLRS/Terrain/EnableRocks std_msgs/msg/Bool data:\ 1
 ros2 topic pub --once /OmniLRS/Terrain/Switch std_msgs/msg/Int32 data:\ -1
 # Changes the Sun's color to purple
 ros2 topic pub --once /OmniLRS/Sun/Color std_msgs/msg/ColorRGBA "{'r':1.0, 'g':0.0, 'b':1.0, 'a':0.0}"
-# Reset all the robots
-ros2 topic pub /OmniLRS/Robots/ResetAll std_msgs/msg/Empty 
 # Teleports the husky
 ros2 topic pub --once /OmniLRS/Robots/Teleport geometry_msgs/msg/PoseStamped "{'header':{'stamp':{'sec':0.0,'nanosec':0.0},'frame_id':'/husky'},pose:{'position':{'x':'10.0','y':5.0,'z': 1.0},'orientation':{'x':0.0,'y':0.0,'z':0.0,'w':1.0}}}"
 # Spawns a husky
-ros2 topic pub --once /OmniLRS/Robots/Spawn geometry_msgs/msg/PoseStamped "{'header':{'stamp':{'sec':0.0,'nanosec':0.0},'frame_id':'husky2:/home/antoine/Documents/Lunalab/assets/USD_Assets/robots/husky_vlp16.usd'},pose:{'position':{'x':'10.0','y':10.0,'z': 1.0},'orientation':{'x':0.0,'y':0.0,'z':0.0,'w':1.0}}}"
+ros2 topic pub --once /OmniLRS/Robots/Spawn geometry_msgs/msg/PoseStamped "{'header':{'stamp':{'sec':0.0,'nanosec':0.0},'frame_id':'husky2:<path to OmniLRS>/assets/USD_Assets/robots/ros2_husky_PhysX_vlp16.usd'},pose:{'position':{'x':'10.0','y':10.0,'z': 1.0},'orientation':{'x':0.0,'y':0.0,'z':0.0,'w':1.0}}}"
 ```

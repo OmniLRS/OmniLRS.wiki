@@ -5,10 +5,11 @@
 Modes are wrappers that enable the user to interact with a base simulation environment in a particular way. This allows a single base environment, that exposes a given set of methods to manipulate it, to be used for different purposes.
 Say you want to use the lunalab to run a robotic task, you can use the `ROS2` mode. But if you want to use this environment to generate a dataset for rock detection, you can then use the `SDG` mode.
 
-As of now we support 3 modes:
-- ROS2: Humble (also compatible with SpaceROS!)
+OmniLRS has 4 modes:
+- ROS2: Jazzy
 - Yamcs: Mission Control System: control your rover as if it was actually on the Moon
 - SDG: Synthetic Data Generation
+- Zenoh: commands and telemetry through Eclipse Zenoh keys
 
 >[!Note]
 > Future release will include:
@@ -22,19 +23,19 @@ This mode launches the simulation in ROS2 mode. This means that both the robots 
 
 Arguments:
 - `name`: `(str)`, ROS2. It must be ROS2 and nothing else.
-- `ROS_DOMAIN_ID`: `(int)`, A positive integer, denoting the ROS_DOMAIN_ID to use.
-- `bridge_name`: `(str)`, "humble" or future versions (to be implemented). 
+- `ROS_DOMAIN_ID`: `(int)`, the ROS 2 domain. If the `ROS_DOMAIN_ID` environment variable is not set, OmniLRS sets it to this value before Isaac Sim starts. The environment variable has priority.
+- `bridge_name`: `(str)`, `jazzy` (default) or `humble`. It must be the same as the `ROS_DISTRO` environment variable.
 
 Example:
 ```yaml
 name: ROS2
 ROS_DOMAIN_ID: 0
-bridge_name: humble
+bridge_name: jazzy
 ```
 
 > [!IMPORTANT]
 > - When loading a robot, make sure the OmniGraphs in its USD are ROS2 compatible.
-> - If you don't see the ROS2 topics make sure you followed the procedure to change the DDS to FastDDS. See the Isaac Sim installation steps [here](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_ros.html). If this is happening in docker as well please let us know.
+> - If you don't see the ROS2 topics make sure you followed the procedure to change the DDS to FastDDS. See the Isaac Sim installation steps [here](https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_ros.html).
 
 
 ## Yamcs Mission Control System
@@ -54,7 +55,7 @@ instance_conf:
   url_full_nginx: "https://workshop.jaops.com/yamcs"
 ```
 
-Note: `url_full_nginx` is optional: it is a way to specify how to access the Yamcs server from outside (e.g if it is hosted in the cloud) but it is not needed for local development (when OmniLRS, Yamcs and any UI are all using localhost). 
+Note: `url_full_nginx` is necessary. It is the URL of the Yamcs server from outside (for example, a server in the cloud). For local development, where OmniLRS, Yamcs and the user interfaces all use localhost, you can use a URL that does not exist.
 
 
 > [!IMPORTANT]
@@ -64,7 +65,7 @@ Note: `url_full_nginx` is optional: it is a way to specify how to access the Yam
 ## Synthetic Data Generation
 This mode launches the simulation in synthetic data generation (SDG) mode. It's meant to be used to create datasets for object detection, semantic segmentation, autonomous driving. It builds on top of Nvidia's replicator data-acquisition pipeline, the part of replicator that focuses on getting data from sensors. 
 
-For more details [see the SDG docs](https://github.com/OmniLRS/docs/sdg_dataset.md).
+For more details [see the SDG docs](https://github.com/OmniLRS/OmniLRS/blob/main/docs/sdg_dataset.md).
 
 
 ## Zenoh
@@ -79,7 +80,7 @@ A general Zenoh config can be applied to simulation and all robots.
 
 Arguments:
 - `name`: `(str)`. It must be Zenoh and nothing else.
-- `default_wire_format`: `(str)`. It can be `"json"` or `"msgspec"` (MessagePack). Used by any channel that doesn't set its own `wire_format` in the robot config. Note: camera frames are always sent as a packed ndarray regardless of this setting.
+- `default_wire_format`: `(str)`. It can be `"json"` or `"msgspec"` (MessagePack). Used by each channel that does not set its own `wire_format` in the controller yaml. Note: camera frames are always sent as a packed ndarray regardless of this setting. The `is_sim_running` key always uses JSON.
 - `pub_log_every_n`: `(int)`. Shared log frequency for all publishers (camera, imu, joint telemetry, ground truth pose, is_sim_running).
 - `sub_log_every_n`: `(int)`. Shared log frequency for all subscribers.
 - `keyexprs`: `(dict)`. Zenoh key expression templates used by the mode. Any key containing `{robot_name}` is auto-formatted per-robot with the robot's name (as set in `robot_confs.py`/`robot.yaml` under `parameters.robot_name`).
@@ -90,6 +91,7 @@ Arguments:
   - `ground_truth_pose`: `(str)`. A key where robot's ground truth pose is published.
   - `is_sim_running`: `(str)`. A key where simulation loop running status is published.
   - `randomize_rocks`: `(str)`. A key where rock randomization trigger is read from subscriber.
+  - `sim_play`, `sim_pause`, `sim_stop`: `(str)`. Keys that play, pause and stop the simulation (any payload). A pause keeps the simulation state. After a stop, the next play restarts from the initial state.
 
 Example:
 ```yaml
@@ -102,20 +104,25 @@ keyexprs:
 
   # multi-instance channels: child topics will be appended (sensor / resolution name from robot.yaml)
   camera:            "OmniLRS/{robot_name}/camera"   # pub, -> OmniLRS/husky/camera/cam_color/high
-  imu:               "OmniLRS/{robot_name}/imu"      # pub, -> OmniLRS/husky/imu/adxl6090
 
   # singletons: full keys, nothing appended
+  imu:               "OmniLRS/{robot_name}/imu"      # pub
   joint_telemetry:   "OmniLRS/{robot_name}/joint_telemetry" # pub
   joint_commands:    "OmniLRS/{robot_name}/joint_cmd" # sub
   ground_truth_pose: "OmniLRS/{robot_name}/gt_pose" # pub
-  is_sim_running:    "OmniLRS/sim/is_running" # pub
+  is_sim_running:    "OmniLRS/sim/is_running" # pub, {"is_running": true, "is_playing": bool}
   randomize_rocks:   "OmniLRS/terrain/randomize_rocks" # sub
+
+  # simulation control (sub, any payload), applied by the main loop between steps
+  sim_play:          "OmniLRS/sim/play"  # play, or resume after a pause
+  sim_pause:         "OmniLRS/sim/pause" # pause, keeping the simulation state
+  sim_stop:          "OmniLRS/sim/stop"  # stop; the next play restarts from the initial state (environment and robot reset)
 ```
 
-Each telemetry channel (`camera`, `imu`, `joint_telemetry`), telecommand channel `joint_commands`, and others (i.e: `ground_truth_pose`) is robot-specific, thus it needs per-robot config, set under `zenoh` in the robot's `.yaml` configuration.
+Each telemetry channel (`camera`, `imu`, `joint_telemetry`), telecommand channel `joint_commands`, and others (i.e: `ground_truth_pose`) is robot-specific. Set its configuration under `robots_settings.zenoh` in the controller yaml (for example `cfg/controller/husky-controller.yaml`, selected with `controller=husky-controller`).
 
 Arguments:
-- `camera.published_period_s`: `(float)`. Minimum time between two published camera frames, in seconds.
+- `camera.publish_period_s`: `(float)`. Minimum time between two published camera frames, in seconds.
 - `camera.wire_format`: `(str, optional)`. Overrides `default_wire_format` in general Zenoh config for this channel (i.e: use `"msgspec"` for caemra while the rest of robot stays on `"json"`).
 - `camera.is_logging`: `(bool)`. Whether to print out "published" log lines for this channel.
 - `imu.publish_period_s`: `(float)`. Minimum time between two published IMU samples, in seconds.
@@ -133,11 +140,11 @@ Arguments:
 - `ground_truth_pose.wire_format`: `(str, optional)`. Overrides `default_wire_format` in general Zenoh config for this channel.
 - `ground_truth_pose.is_logging`: `(bool)`. Whether to print out "published" log lines for this channel.
 
-Example (from a robot configuration, i.e: `husky.yaml`):
+Example (from the controller yaml `husky-controller.yaml`, under `robots_settings`):
 ```yaml
 zenoh:
   camera:
-    publish_period_s: 0.0333 # 30 hz
+    publish_period_s: 0.2 # 5 hz
     wire_format: "msgspec" # specify custom wire_format, not using default_wire_format in Zenoh.yaml
     is_logging: False
   imu:
@@ -157,18 +164,18 @@ zenoh:
 ```
 
 > [!NOTE]
-> - This mode requires the `eclipse-zenoh` (and `asyncio-for-robotics`) Python dependencies. When using `pixi`, they are pulled in by the `zenoh` related features (see `pixi.toml`). When using container, they're also specified in the Dockerfile.
+> - This mode requires the `eclipse-zenoh` (and `asyncio-for-robotics`) Python dependencies. When using `pixi`, they are pulled in by the `zenoh` related features (see `pixi.toml`).
 
 Example commands (using `pixi`):
 ```bash
 # Launch the lunalab with a Husky robot in Zenoh mode
-pixi run zenoh_lab
+pixi run -e zenoh zenoh_lab
 
 # Launch the lunaryard with a Husky robot in Zenoh mode
-pixi run zenoh_lunaryard
+pixi run -e zenoh zenoh_lunaryard
 
 # Launch the largescale environment with a Husky robot in Zenoh mode
-pixi run zenoh_largescale
+pixi run -e zenoh zenoh_largescale
 
 # Minimal example client scripts (subscribe to a camera feed, publish a rock randomization trigger)
 pixi run zenoh_test_sub

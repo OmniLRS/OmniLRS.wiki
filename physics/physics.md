@@ -21,7 +21,7 @@ Attributes:
 - `gpu_temp_buffer_capacity`: `(int)`, The temporary buffer size for the GPU pipeline during physics computations.
 - `gpu_max_num_partitions`: `(int)`, The maximum number of partitions the GPU can handle, related to splitting the physics scene into smaller sections for processing.
 - `gpu_collision_stack_size`: `(int)`, The stack size allocated for handling collisions on the GPU.
-- `solver_type`: `(str)`, The type of solver used for physics simulation. Common values include `PBD` (Position-Based Dynamics) or `TGS` (Temporal Gauss-Seidel).
+- `solver_type`: `(str)`, The type of solver used for physics simulation. The permitted values are `PGS` (Projected Gauss-Seidel) and `TGS` (Temporal Gauss-Seidel).
 - `enable_stabilization`: `(bool)`, Whether to enable stabilization for the solver, which helps reduce jitter and improve the stability of simulations involving contact or collision.
 - `bounce_threshold_velocity`: `(float)`, The velocity threshold for bounce calculations. Objects with a velocity below this threshold will not bounce upon impact.
 - `friction_offset_threshold`: `(float)`, The offset distance used when applying friction between objects in contact. Affects how friction is calculated based on the distance between objects.
@@ -38,7 +38,7 @@ Attributes:
 Example:
 ```yaml
 physics_scene:
-  dt: 0.16666
+  dt: 0.016666
   gravity: [0.0, 0.0, -1.62]
   enable_ccd: true
   enable_stabilization: false

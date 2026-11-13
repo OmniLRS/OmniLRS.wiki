@@ -7,7 +7,7 @@ This section explains how robots are integrated to OmniLRS.
 
 ## Robots and Where to Find Them
 
-By default, we provide two robots to be used in the simulation. These are generic non-space robots.
+OmniLRS has robot configurations (`cfg/robot`) for the Husky, the EX1 and the Pragyaan rover. The Husky and the Jackal are generic non-space robots.
 The reasoning behind that is that Space hardware is so unique that end-users would first start using such generic off-the-shelf robots and then move to using their highly specialized as design progresses.
 Hence we settled with two popular options from [ClearPath Robotics](https://clearpathrobotics.com/) (the Husky and the Jackal), which we fitted with a basic suite of sensors.
 
@@ -21,7 +21,7 @@ Available robots & sensor payloads:
 
 > [!CAUTION]
 > The USD of these robots include omnigraphs for ROS2. This makes them compatible with SpaceROS.
-> When using the mode=Yamcs, use the USD with 'no_graph' in the name, e.g. 
+> When using the mode=Yamcs, use the USD with 'nograph' in the name, e.g. 
 > usd_path: assets/USD_Assets/robots/pragyaan/nograph_pragyaan.usd  
 
 > [!NOTE]
@@ -32,11 +32,11 @@ Available robots & sensor payloads:
 
 ## Selecting the Robot
 
-To select the robot used when starting a simulation, you need to edit the `robot_settings` inside the environment config.
+To select the robot, set `robot=<name>` when you start the simulation. `<name>` is a file in `cfg/robot`. The robot file puts its keys under `robots_settings` in the environment configuration.
 
 Arguments:
 - `robots_root`: `(str)`, The path where the robot is generated in the scene.
-- `parameters`: `(RobotsParameters)`, parameters defining a robot (see below).
+- `parameters`: `(RobotParameters)`, parameters defining a robot (see below).
 
 
 To define a robot, use the following arguments:
@@ -63,25 +63,21 @@ robots_settings:
 ```
 
 > [!IMPORTANT]
-> For the large scale environments the position and orientation of the robot is ignored and the `starting_position` parameter is used instead.
-> The Z position of the robot is computed automatically.
+> In all environments, the robot uses `pose.position` and `pose.orientation`.
+> To set z relative to the terrain, set `pose.height_above_terrain_override` (the height above the terrain, in meters).
 
 > [!IMPORTANT]
 > To simplify (and sanitize), from OmniLRS v3 we only support one robot at a time. If your use case requires more than one robot, open an issue explaining your use case!
 
 ## Default Robots
 
-Since an environment is not much use without a robot, environment configuration files in `cfg/environment` typically include a default robot with the key `robot_settings`
+The environment configuration files in `cfg/environment` do not include a robot. They contain only `robots_settings.robots_root`. If you do not set a robot, the ROS2, Yamcs and Zenoh modes stop before Isaac Sim starts.
 
-However, common use cases require changing the robot or changing the settings of that robot often (e.g the starting pose of the robot) while the rest of the environment configuration stays the same. 
+Define the robot configuration in `cfg/robot`, and select it with `robot=<name>` when you start the simulation. For example:
 
-For that purpose, define a separate robot configuration in `cfg/robot` and start the simulation by specifying `robot=your_config`, e.g:
-
-`isaacpy run.py environment=lunaryard robot=pragyaan`
+`pixi run -e ros2 python run.py environment=lunaryard_20m robot=ex1`
 
 Under the hood, at runtime, that robot config is inserted into the environment config. 
-if `robot_settings` is already specified in the environment config, it is optional to use a robot config.
-And if both are specified: the robot_settings in the environment config will be overwritten by the robot_settings in the robot config
 
 
 ## Additional Arguments
@@ -95,11 +91,11 @@ In `Yamcs` mode, these additional arguments are used to better simulate the rove
   - `left`: `(list(str))` joint names for the left wheel set.
   - `right`: `(list(str))` joint names for the right wheel set.
 - `pos_relative_to_prim`: `(str)` prim path used as the reference frame for reporting the position of the rover.
-- `camera`:
-  - `prim_path`: `(str)` prim path to the camera sensor used by Yamcs mode.
-  - `resolutions`:
-    - `low`: `(list(int,int))` low-resolution output `[width, height]` in pixels.
-    - `high`: `(list(int,int))` high-resolution output `[width, height]` in pixels.
+- `camera`: `(list)` the robot cameras. Each camera has:
+  - `name`: `(str)` camera name. The Yamcs and Zenoh names of the camera come from it.
+  - `prim_path`: `(str)` prim path to the camera sensor.
+  - `type`: `(list(str))` `rgba`, `depth`, or both.
+  - `resolutions`: `(dict)` resolution name to `[width, height]` in pixels, for example `low` and `high`.
 - `imu_sensor_path`: `(str)` prim path to the IMU sensor.
 - `solar_panel_joint`: `(str)` name of the solar panel joint in the robot articulation.
 
@@ -113,10 +109,18 @@ wheel_joints:
   left: ["wheel_fl", "wheel_ml", "wheel_bl"]
   right: ["wheel_fr", "wheel_mr", "wheel_br"]
 camera:
-  prim_path: "/Robots/pragyaan/Body/body_main/depth_cam"
-  resolutions:
-    low: [320, 240]
-    high: [1440, 1080]
+  - name: "cam_depth"
+    prim_path: "/Robots/pragyaan/Body/body_main/depth_cam"
+    type: [depth]
+    resolutions:
+      low: [320, 240]
+      high: [1440, 1080]
+  - name: "NavCam_left"
+    prim_path: "/Robots/pragyaan/Body/NavCam_left/NavCam_left"
+    type: [rgba]
+    resolutions:
+      low: [320, 240]
+      high: [1440, 1080]
 imu_sensor_path: "/Robots/pragyaan/base_link/Imu_Sensor"
 turn_speed_coef: 19
 solar_panel_joint: "solarJoint"  # finds it within the main robot articulation
